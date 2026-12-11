@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   AlertCircle,
@@ -21,6 +21,9 @@ import { cn } from "@/lib/utils";
 
 /** PhysioAI symbol: minimalist human movement and rehabilitation arc. */
 export function LogoMark({ className }: { className?: string }) {
+  // Unique per instance: a gradient defined inside a hidden (display:none) copy of the
+  // logo cannot be referenced by a visible one, which made the mark disappear on mobile.
+  const gradientId = `physioai-logo-grad-${useId().replace(/:/g, "")}`;
   return (
     <svg
       viewBox="0 0 48 48"
@@ -30,7 +33,7 @@ export function LogoMark({ className }: { className?: string }) {
     >
       <defs>
         <linearGradient
-          id="physioai-logo-grad"
+          id={gradientId}
           x1="6"
           y1="4"
           x2="44"
@@ -41,7 +44,7 @@ export function LogoMark({ className }: { className?: string }) {
           <stop offset="1" stopColor="var(--brand-blue-hover)" />
         </linearGradient>
       </defs>
-      <rect width="48" height="48" rx="13" fill="url(#physioai-logo-grad)" />
+      <rect width="48" height="48" rx="13" fill={`url(#${gradientId})`} />
       <circle cx="18.5" cy="12" r="4" fill="#fff" />
       <path
         d="M16.5 37.5L19.4 22.5L31.5 14"
@@ -443,17 +446,49 @@ export function MetricCard({
   detail,
   icon,
   trend,
+  visual,
+  badge,
   className,
   size = "default",
+  variant = "default",
 }: {
   label: string;
   value: string | number;
   detail?: ReactNode;
   icon?: ReactNode;
   trend?: ReactNode;
+  /** Miniature visualisation shown at the foot of the card (variant "visual"). */
+  visual?: ReactNode;
+  /** Small status element shown at the top right (variant "visual"). */
+  badge?: ReactNode;
   className?: string;
   size?: "default" | "compact";
+  /** "visual": dashboard layout with icon tile, large value and a mini chart. */
+  variant?: "default" | "visual";
 }) {
+  if (variant === "visual") {
+    return (
+      <div className={cn("card-surface print-card flex flex-col p-5 sm:p-6", className)}>
+        <div className="flex items-start gap-3.5">
+          {icon ? (
+            <span className="icon-tile" aria-hidden="true">
+              {icon}
+            </span>
+          ) : null}
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold leading-5 text-muted-foreground">{label}</p>
+            <p className="tabular mt-1 whitespace-nowrap text-[2rem] font-bold leading-none tracking-tight text-heading sm:text-[2.25rem]">
+              {value}
+            </p>
+          </div>
+          {badge ? <div className="shrink-0">{badge}</div> : null}
+        </div>
+        {detail ? <p className="mt-3 text-sm leading-6 text-muted-foreground">{detail}</p> : null}
+        {trend ? <div className="mt-2">{trend}</div> : null}
+        {visual ? <div className="mt-auto pt-4">{visual}</div> : null}
+      </div>
+    );
+  }
   return (
     <div
       className={cn(

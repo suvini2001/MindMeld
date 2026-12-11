@@ -1,0 +1,3562 @@
+diff --git a/ASSET_CREDITS.md b/ASSET_CREDITS.md
+index e2416df..a4f6c90 100644
+--- a/ASSET_CREDITS.md
++++ b/ASSET_CREDITS.md
+@@ -9,6 +9,7 @@ PhysioAI uses licensed Pexels editorial healthcare photography (stored locally a
+ | `public/images/patient-home.webp`                                                                                                                                                        | Woman in comfortable loungewear sitting on a sofa in a bright living room reviewing guidance on a tablet           | Pexels — https://www.pexels.com/photo/adult-woman-sitting-on-sofa-doing-remote-work-on-tablet-in-cozy-living-room-7382876/ | Pexels Licence (free to use, no attribution required) |
+ | `public/images/patient-login.webp`                                                                                                                                                       | Warm smiling older adult relaxing on a light-toned sofa at home                                                    | Pexels — https://www.pexels.com/photo/an-elderly-woman-smiling-6248451/                                                    | Pexels Licence (free to use, no attribution required) |
+ | `public/images/clinician-login.webp`                                                                                                                                                     | Clinician in a white coat and light-blue shirt reviewing patient data on a laptop in a bright clinic               | Pexels — https://www.pexels.com/photo/a-doctor-in-a-video-conference-using-a-laptop-8376282/                               | Pexels Licence (free to use, no attribution required) |
++| `public/images/physio-guidance-illustration.webp` | Illustration of a physiotherapist supporting a seated older man’s arm as he lifts it to the side | AI-generated image supplied by the project team (C2PA metadata: ChatGPT / OpenAI image generation); converted to WebP from `public/images/hero-physio-session.svg`, which is a PNG file despite its extension | Project-supplied; used under the generator’s terms |
+ | `src/components/pose-diagram.tsx`                                                                                                                                                        | Elbow flexion (side-on) and shoulder abduction (front-facing) exercise illustrations and camera-placement diagrams | Original, drawn in code                                                                                                    | Project-owned                                         |
+ 
+ Font: **Inter** (variable), self-hosted via `@fontsource-variable/inter` — SIL Open Font License 1.1.
+@@ -18,4 +19,6 @@ Icons: **Lucide** — ISC licence.
+ 
+ The exercise illustrations follow the existing app instructions (elbow flexion viewed side-on; shoulder abduction facing the camera) and draw the end position at the clinician-prescribed target. **They have not yet been reviewed by a physiotherapist for anatomical correctness** and should be before any clinical use.
+ 
++The AI-generated illustration does not depict real people and is used only in the patient welcome card, never in place of the exercise-specific instructional diagrams.
++
+ Subjects in licensed photography do not represent real PhysioAI patients or clinicians and do not endorse the prototype. Photographs are never displayed inside the live exercise workspace.
+diff --git a/public/images/physio-guidance-illustration.webp b/public/images/physio-guidance-illustration.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..5801f6f4a4f7a9bd47067543cb1d2ef292338c7f
+GIT binary patch
+literal 40050
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/components/clinic-layout.tsx b/src/components/clinic-layout.tsx
+index 6e2a9ce..09f379d 100644
+--- a/src/components/clinic-layout.tsx
++++ b/src/components/clinic-layout.tsx
+@@ -119,14 +119,15 @@ function ClinicShell() {
+           <div className="flex items-center gap-3">
+             <Link
+               to="/clinic/patients"
+-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface-soft px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:border-[#8bb6e3] hover:bg-role-soft hover:text-heading"
++              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface-soft px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border-hover hover:bg-role-soft hover:text-heading"
+             >
+               <Search className="size-4" aria-hidden="true" />
+               Find patient
+             </Link>
+             <Link
+               to="/clinic"
+-              className="relative inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-card px-3.5 text-sm font-medium text-heading transition-colors hover:border-[#8bb6e3] hover:bg-role-soft"
++              hash="pending-reviews"
++              className="relative inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-card px-3.5 text-sm font-medium text-heading transition-colors hover:border-border-hover hover:bg-role-soft"
+               aria-label={
+                 pendingCount
+                   ? `${pendingCount} pending coaching reviews`
+@@ -144,17 +145,6 @@ function ClinicShell() {
+                 {pendingCount}
+               </span>
+             </Link>
+-            <div className="h-6 w-px bg-border" aria-hidden="true" />
+-            <div className="flex items-center gap-2.5">
+-              <Avatar
+-                name={auth.name}
+-                className="size-9 bg-navy text-xs text-white dark:text-background"
+-              />
+-              <div className="leading-tight">
+-                <p className="text-sm font-semibold text-heading">{auth.name}</p>
+-                <p className="text-xs text-muted-foreground">{auth.userId}</p>
+-              </div>
+-            </div>
+           </div>
+         </header>
+ 
+@@ -219,7 +209,7 @@ function ClinicNav({ pathname, pendingCount }: { pathname: string; pendingCount:
+             to={item.to}
+             aria-current={active ? "page" : undefined}
+             className={cn(
+-              "relative flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[0.95rem] font-medium transition-colors duration-200",
++              "relative flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-[0.95rem] font-medium transition-colors duration-200",
+               active
+                 ? "bg-role-soft font-semibold text-role"
+                 : "text-muted-foreground hover:bg-role-soft/60 hover:text-heading",
+@@ -231,10 +221,7 @@ function ClinicNav({ pathname, pendingCount }: { pathname: string; pendingCount:
+                 aria-hidden="true"
+               />
+             ) : null}
+-            <Icon
+-              className={cn("size-[1.15rem] shrink-0", active && "text-role")}
+-              aria-hidden="true"
+-            />
++            <Icon className={cn("size-5 shrink-0", active && "text-role")} aria-hidden="true" />
+             <span className="flex-1">{item.label}</span>
+             {item.to === "/clinic" && pendingCount > 0 ? (
+               <span className="tabular rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning">
+diff --git a/src/components/mini-charts.tsx b/src/components/mini-charts.tsx
+new file mode 100644
+index 0000000..a5b7a45
+--- /dev/null
++++ b/src/components/mini-charts.tsx
+@@ -0,0 +1,299 @@
++import { useId } from "react";
++import { cn } from "@/lib/utils";
++
++/*
++ * Small, honest data visualisations for dashboard cards.
++ * Every component renders only the values it is given; when there is not
++ * enough data it says so instead of drawing a placeholder line.
++ */
++
++/** Local calendar-day key (YYYY-MM-DD) — never UTC, so "today" matches the viewer. */
++export function localDayKey(input: string | Date) {
++  const d = typeof input === "string" ? new Date(input) : input;
++  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
++}
++
++/** Counts of recorded sessions per local day for the last `days` days, oldest first. */
++export function dailyCounts(dates: string[], days: number, today = new Date()) {
++  const counts = new Map<string, number>();
++  dates.forEach((date) => {
++    const key = localDayKey(date);
++    counts.set(key, (counts.get(key) ?? 0) + 1);
++  });
++  return Array.from({ length: days }, (_, index) => {
++    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (days - 1 - index));
++    const key = localDayKey(d);
++    return { key, date: d, count: counts.get(key) ?? 0 };
++  });
++}
++
++const dayLetter = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "narrow" });
++const longDay = (d: Date) =>
++  d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
++
++/** Vertical bars, one per day, height proportional to sessions recorded that day. */
++export function MiniBars({
++  data,
++  label,
++  showDayLetters = true,
++  className,
++}: {
++  data: { key: string; date: Date; count: number }[];
++  label: string;
++  showDayLetters?: boolean;
++  className?: string;
++}) {
++  const max = Math.max(1, ...data.map((d) => d.count));
++  const total = data.reduce((sum, d) => sum + d.count, 0);
++  const activeDays = data.filter((d) => d.count > 0).length;
++  return (
++    <figure className={cn("m-0", className)}>
++      <div className="flex h-14 items-end gap-1.5" aria-hidden="true">
++        {data.map((d) => (
++          <div
++            key={d.key}
++            className="flex h-full flex-1 flex-col justify-end"
++            title={`${longDay(d.date)}: ${d.count} ${d.count === 1 ? "session" : "sessions"}`}
++          >
++            <span
++              className={cn(
++                "block w-full rounded-[4px] transition-colors",
++                d.count ? "bg-role" : "bg-muted",
++              )}
++              style={{ height: d.count ? `${Math.max(18, (d.count / max) * 100)}%` : "4px" }}
++            />
++          </div>
++        ))}
++      </div>
++      {showDayLetters ? (
++        <div
++          className="mt-1.5 flex gap-1.5 text-center text-[0.7rem] font-medium text-muted-foreground"
++          aria-hidden="true"
++        >
++          {data.map((d) => (
++            <span key={d.key} className="flex-1">
++              {dayLetter(d.date)}
++            </span>
++          ))}
++        </div>
++      ) : null}
++      <figcaption className="sr-only">
++        {label}: {total} {total === 1 ? "session" : "sessions"} on {activeDays} of {data.length}{" "}
++        days.
++      </figcaption>
++    </figure>
++  );
++}
++
++/** Day-by-day activity strip: a filled tile marks a day with a recorded session. No streaks. */
++export function ActivityStrip({
++  data,
++  label,
++  className,
++}: {
++  data: { key: string; date: Date; count: number }[];
++  label: string;
++  className?: string;
++}) {
++  const active = data.filter((d) => d.count > 0).length;
++  return (
++    <figure className={cn("m-0", className)}>
++      <ol
++        className="grid gap-1"
++        style={{ gridTemplateColumns: `repeat(${data.length}, minmax(0, 1fr))` }}
++        aria-hidden="true"
++      >
++        {data.map((d, index) => (
++          <li
++            key={d.key}
++            title={`${longDay(d.date)}: ${d.count ? "session recorded" : "no session"}`}
++            className={cn(
++              "aspect-square max-h-6 rounded-[5px]",
++              d.count
++                ? "bg-role shadow-[inset_0_-2px_0_rgb(0_0_0_/_0.12)]"
++                : "bg-muted ring-1 ring-inset ring-border/70",
++              index === data.length - 1 && "ring-2 ring-role/40 ring-offset-1 ring-offset-card",
++            )}
++          />
++        ))}
++      </ol>
++      <div
++        className="mt-1.5 flex justify-between text-[0.7rem] font-medium text-muted-foreground"
++        aria-hidden="true"
++      >
++        <span>{data[0]?.date.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
++        <span>Today</span>
++      </div>
++      <figcaption className="sr-only">
++        {label}: sessions recorded on {active} of the last {data.length} days.
++      </figcaption>
++    </figure>
++  );
++}
++
++/**
++ * Sparkline of measured values on a fixed 0–180° scale (the same scale as the
++ * full chart) so small changes are not exaggerated.
++ */
++export function Sparkline({
++  values,
++  target,
++  label,
++  className,
++}: {
++  values: number[];
++  target?: number | null | undefined;
++  label: string;
++  className?: string;
++}) {
++  const gradientId = useId().replace(/:/g, "");
++  if (values.length < 2) {
++    return (
++      <p
++        className={cn(
++          "rounded-lg bg-surface-soft px-3 py-2 text-xs leading-5 text-muted-foreground ring-1 ring-inset ring-border/70",
++          className,
++        )}
++      >
++        A trend line appears after two recorded sessions.
++      </p>
++    );
++  }
++  const w = 200;
++  const h = 56;
++  const pad = 4;
++  const x = (i: number) => pad + (i / (values.length - 1)) * (w - pad * 2);
++  const y = (v: number) => pad + (1 - Math.max(0, Math.min(180, v)) / 180) * (h - pad * 2);
++  const line = values
++    .map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`)
++    .join(" ");
++  const area = `${line} L${x(values.length - 1).toFixed(1)} ${h} L${x(0).toFixed(1)} ${h} Z`;
++  const last = values.at(-1)!;
++  return (
++    <figure className={cn("m-0", className)}>
++      <svg
++        viewBox={`0 0 ${w} ${h}`}
++        className="h-14 w-full overflow-visible"
++        preserveAspectRatio="none"
++        aria-hidden="true"
++      >
++        <defs>
++          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
++            <stop offset="0%" stopColor="var(--color-role)" stopOpacity="0.22" />
++            <stop offset="100%" stopColor="var(--color-role)" stopOpacity="0" />
++          </linearGradient>
++        </defs>
++        {target ? (
++          <line
++            x1={0}
++            x2={w}
++            y1={y(target)}
++            y2={y(target)}
++            stroke="var(--navy)"
++            strokeOpacity="0.55"
++            strokeDasharray="4 4"
++            strokeWidth="1.25"
++            vectorEffect="non-scaling-stroke"
++          />
++        ) : null}
++        <path d={area} fill={`url(#${gradientId})`} />
++        <path
++          d={line}
++          fill="none"
++          stroke="var(--color-role)"
++          strokeWidth="2.25"
++          strokeLinejoin="round"
++          strokeLinecap="round"
++          vectorEffect="non-scaling-stroke"
++        />
++      </svg>
++      {/* End marker drawn in HTML so it stays round when the SVG stretches */}
++      <div className="relative -mt-14 h-14" aria-hidden="true">
++        <span
++          className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-role shadow-sm"
++          style={{ left: `${(x(values.length - 1) / w) * 100}%`, top: `${(y(last) / h) * 100}%` }}
++        />
++      </div>
++      <figcaption className="sr-only">
++        {label}: {values.length} sessions, from {values[0]}° to {last}°
++        {target ? `; prescribed target ${target}°` : ""}.
++      </figcaption>
++    </figure>
++  );
++}
++
++/** Horizontal meter for a percentage (0–100), with the value always given as text. */
++export function Meter({
++  value,
++  label,
++  tone = "brand",
++  className,
++}: {
++  value: number;
++  label: string;
++  tone?: "brand" | "warning" | "good";
++  className?: string;
++}) {
++  const clamped = Math.max(0, Math.min(100, value));
++  const fill = tone === "warning" ? "bg-warning" : tone === "good" ? "bg-success" : "bg-role";
++  return (
++    <div className={className}>
++      <div
++        className="h-2 overflow-hidden rounded-full bg-muted"
++        role="meter"
++        aria-label={label}
++        aria-valuemin={0}
++        aria-valuemax={100}
++        aria-valuenow={Math.round(clamped)}
++      >
++        <div className={cn("h-full rounded-full", fill)} style={{ width: `${clamped}%` }} />
++      </div>
++    </div>
++  );
++}
++
++/** Stacked proportion bar with a text legend (never colour alone). */
++export function SegmentBar({
++  segments,
++  label,
++  className,
++}: {
++  segments: { label: string; value: number; className: string }[];
++  label: string;
++  className?: string;
++}) {
++  const total = segments.reduce((sum, s) => sum + s.value, 0);
++  return (
++    <div className={className}>
++      <div
++        className="flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-muted"
++        role="img"
++        aria-label={`${label}: ${segments.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(", ")}`}
++      >
++        {total
++          ? segments
++              .filter((s) => s.value > 0)
++              .map((s) => (
++                <span
++                  key={s.label}
++                  className={cn("h-full first:rounded-l-full last:rounded-r-full", s.className)}
++                  style={{ width: `${(s.value / total) * 100}%` }}
++                />
++              ))
++          : null}
++      </div>
++      <ul
++        className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"
++        aria-hidden="true"
++      >
++        {segments.map((s) => (
++          <li key={s.label} className="flex items-center gap-1.5">
++            <span className={cn("size-2 rounded-full", s.className)} />
++            <span className="tabular font-semibold text-heading">{s.value}</span>
++            {s.label}
++          </li>
++        ))}
++      </ul>
++    </div>
++  );
++}
+diff --git a/src/components/patient-layout.tsx b/src/components/patient-layout.tsx
+index 9d9eb3b..01bfc5f 100644
+--- a/src/components/patient-layout.tsx
++++ b/src/components/patient-layout.tsx
+@@ -2,7 +2,7 @@ import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-route
+ import { Dumbbell, Home, LineChart, LogOut, Mail, Settings, ShieldAlert } from "lucide-react";
+ import { signOut } from "@/api";
+ import { RequireRole, useAuth } from "@/components/auth";
+-import { Avatar, Brand, PrototypeFooter } from "@/components/shared";
++import { Avatar, Brand, DemoLabel, PrototypeFooter } from "@/components/shared";
+ import { Button } from "@/components/ui/button";
+ import { cn } from "@/lib/utils";
+ 
+@@ -36,6 +36,17 @@ function isActive(pathname: string, to: string, exact?: boolean) {
+   return normalized.startsWith(to);
+ }
+ 
++function routeContext(pathname: string) {
++  const normalized = pathname.replace(/\/$/, "") || "/";
++  if (normalized === "/patient") return "Home";
++  if (normalized.startsWith("/patient/setup")) return "Exercise setup";
++  if (normalized.startsWith("/patient/results")) return "Session summary";
++  if (normalized.startsWith("/patient/progress")) return "My progress";
++  if (normalized.startsWith("/patient/messages")) return "Messages";
++  if (normalized.startsWith("/patient/settings")) return "Settings";
++  return "Patient portal";
++}
++
+ function PatientShell() {
+   const auth = useAuth();
+   const navigate = useNavigate();
+@@ -115,6 +126,25 @@ function PatientShell() {
+       ) : null}
+ 
+       <div className="flex min-w-0 flex-1 flex-col">
++        {!focusMode ? (
++          <header className="no-print sticky top-0 z-30 hidden h-16 items-center justify-between gap-4 border-b border-border bg-card/90 px-10 backdrop-blur supports-[backdrop-filter]:bg-card/80 lg:flex">
++            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
++              <Link
++                to="/patient"
++                className="font-medium text-muted-foreground transition-colors hover:text-role"
++              >
++                Patient portal
++              </Link>
++              <span className="text-border" aria-hidden="true">
++                /
++              </span>
++              <span className="font-semibold text-heading" aria-current="page">
++                {routeContext(pathname)}
++              </span>
++            </nav>
++            <DemoLabel label="Research prototype · simulated data" />
++          </header>
++        ) : null}
+         <header
+           className={cn(
+             "no-print sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85",
+diff --git a/src/components/progress-charts.tsx b/src/components/progress-charts.tsx
+index d5bafc2..69afb39 100644
+--- a/src/components/progress-charts.tsx
++++ b/src/components/progress-charts.tsx
+@@ -36,7 +36,7 @@ function chartData(sessions: Session[]) {
+ /** Plain-language summary so the chart content is available without seeing it. */
+ export function rangeSummary(
+   sessions: Session[],
+-  targetRom: number,
++  targetRom: number | null | undefined,
+   audience: "patient" | "clinic" = "patient",
+ ) {
+   const data = chartData(sessions);
+@@ -44,7 +44,11 @@ export function rangeSummary(
+   const first = data[0]!;
+   const last = data.at(-1)!;
+   const sessionsWord = data.length === 1 ? "session" : "sessions";
+-  const base = `${data.length} recorded ${sessionsWord}. Measured range was ${first.rom}° on ${first.date} and ${last.rom}° on ${last.date}. Prescribed target: ${targetRom}°.`;
++  const targetText = targetRom ? ` Prescribed target: ${targetRom}°.` : "";
++  const base =
++    data.length === 1
++      ? `1 recorded session. Measured range was ${last.rom}° on ${last.date}.${targetText}`
++      : `${data.length} recorded ${sessionsWord}. Measured range was ${first.rom}° on ${first.date} and ${last.rom}° on ${last.date}.${targetText}`;
+   if (data.length < 3)
+     return `${base} ${audience === "patient" ? "Complete a few more sessions to see a trend." : "Insufficient history to describe a trend."}`;
+   return base;
+diff --git a/src/components/shared.tsx b/src/components/shared.tsx
+index 7a12a5d..e8dc198 100644
+--- a/src/components/shared.tsx
++++ b/src/components/shared.tsx
+@@ -1,4 +1,4 @@
+-import type { ReactNode } from "react";
++import { useId, type ReactNode } from "react";
+ import { Link } from "@tanstack/react-router";
+ import {
+   AlertCircle,
+@@ -21,6 +21,9 @@ import { cn } from "@/lib/utils";
+ 
+ /** PhysioAI symbol: minimalist human movement and rehabilitation arc. */
+ export function LogoMark({ className }: { className?: string }) {
++  // Unique per instance: a gradient defined inside a hidden (display:none) copy of the
++  // logo cannot be referenced by a visible one, which made the mark disappear on mobile.
++  const gradientId = `physioai-logo-grad-${useId().replace(/:/g, "")}`;
+   return (
+     <svg
+       viewBox="0 0 48 48"
+@@ -30,7 +33,7 @@ export function LogoMark({ className }: { className?: string }) {
+     >
+       <defs>
+         <linearGradient
+-          id="physioai-logo-grad"
++          id={gradientId}
+           x1="6"
+           y1="4"
+           x2="44"
+@@ -41,7 +44,7 @@ export function LogoMark({ className }: { className?: string }) {
+           <stop offset="1" stopColor="var(--brand-blue-hover)" />
+         </linearGradient>
+       </defs>
+-      <rect width="48" height="48" rx="13" fill="url(#physioai-logo-grad)" />
++      <rect width="48" height="48" rx="13" fill={`url(#${gradientId})`} />
+       <circle cx="18.5" cy="12" r="4" fill="#fff" />
+       <path
+         d="M16.5 37.5L19.4 22.5L31.5 14"
+@@ -443,17 +446,49 @@ export function MetricCard({
+   detail,
+   icon,
+   trend,
++  visual,
++  badge,
+   className,
+   size = "default",
++  variant = "default",
+ }: {
+   label: string;
+   value: string | number;
+   detail?: ReactNode;
+   icon?: ReactNode;
+   trend?: ReactNode;
++  /** Miniature visualisation shown at the foot of the card (variant "visual"). */
++  visual?: ReactNode;
++  /** Small status element shown at the top right (variant "visual"). */
++  badge?: ReactNode;
+   className?: string;
+   size?: "default" | "compact";
++  /** "visual": dashboard layout with icon tile, large value and a mini chart. */
++  variant?: "default" | "visual";
+ }) {
++  if (variant === "visual") {
++    return (
++      <div className={cn("card-surface print-card flex flex-col p-5 sm:p-6", className)}>
++        <div className="flex items-start gap-3.5">
++          {icon ? (
++            <span className="icon-tile" aria-hidden="true">
++              {icon}
++            </span>
++          ) : null}
++          <div className="min-w-0 flex-1">
++            <p className="text-sm font-semibold leading-5 text-muted-foreground">{label}</p>
++            <p className="tabular mt-1 whitespace-nowrap text-[2rem] font-bold leading-none tracking-tight text-heading sm:text-[2.25rem]">
++              {value}
++            </p>
++          </div>
++          {badge ? <div className="shrink-0">{badge}</div> : null}
++        </div>
++        {detail ? <p className="mt-3 text-sm leading-6 text-muted-foreground">{detail}</p> : null}
++        {trend ? <div className="mt-2">{trend}</div> : null}
++        {visual ? <div className="mt-auto pt-4">{visual}</div> : null}
++      </div>
++    );
++  }
+   return (
+     <div
+       className={cn(
+diff --git a/src/components/ui/button.tsx b/src/components/ui/button.tsx
+index 7b096e6..9cc0b4b 100644
+--- a/src/components/ui/button.tsx
++++ b/src/components/ui/button.tsx
+@@ -4,16 +4,16 @@ import { LoaderCircle } from "lucide-react";
+ import { cn } from "@/lib/utils";
+ 
+ export const buttonVariants = cva(
+-  "inline-flex min-h-12 select-none items-center justify-center gap-2 text-center rounded-xl px-5 py-3 text-[0.95rem] font-semibold leading-tight transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:translate-y-[0.5px] disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-5 [&_svg]:shrink-0",
++  "inline-flex min-h-12 select-none items-center justify-center gap-2 text-center rounded-xl px-5 py-3 text-[0.95rem] font-semibold leading-tight transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-5 [&_svg]:shrink-0",
+   {
+     variants: {
+       variant: {
+         default:
+-          "bg-role text-role-foreground shadow-[0_2px_6px_rgb(37_99_184_/_0.2)] hover:bg-role-strong hover:shadow-[var(--shadow-primary)]",
++          "bg-role text-role-foreground shadow-[0_2px_6px_rgb(37_99_184_/_0.2)] hover:bg-role-strong hover:shadow-[var(--shadow-primary)] active:bg-role-strong active:shadow-[0_1px_2px_rgb(23_54_93_/_0.2)]",
+         secondary:
+           "bg-role-soft text-role-soft-foreground border border-role/15 hover:bg-accent hover:border-role/30",
+         outline:
+-          "border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(23_54_93_/_0.04)] hover:border-[#8bb6e3] hover:bg-role-soft hover:text-role-soft-foreground",
++          "border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(23_54_93_/_0.04)] hover:border-border-hover hover:bg-role-soft hover:text-role-soft-foreground",
+         ghost: "text-foreground hover:bg-role-soft hover:text-role-soft-foreground",
+         danger:
+           "bg-danger text-destructive-foreground shadow-[0_2px_6px_rgb(185_28_28_/_0.18)] hover:bg-[#991b1b]",
+diff --git a/src/components/ui/card.tsx b/src/components/ui/card.tsx
+index 4b8c630..f6eeff4 100644
+--- a/src/components/ui/card.tsx
++++ b/src/components/ui/card.tsx
+@@ -8,8 +8,9 @@ export const cardVariants = cva("text-card-foreground", {
+       default: "card-surface",
+       interactive: "interactive-card group cursor-pointer",
+       "primary-action": "card-primary-action",
++      feature: "card-feature",
+       clinical: "card-clinical",
+-      status: "rounded-[18px] border shadow-none",
++      status: "rounded-[20px] border shadow-none",
+     },
+     tone: {
+       none: "",
+diff --git a/src/lib/images.ts b/src/lib/images.ts
+index e71bf5c..f6dbb1b 100644
+--- a/src/lib/images.ts
++++ b/src/lib/images.ts
+@@ -2,7 +2,8 @@
+  * Central registry of imagery used in PhysioAI.
+  *
+  * Photographs are licensed Pexels assets stored locally as optimized WebP
+- * files under /public/images/ (see /ASSET_CREDITS.md).
++ * files under /public/images/ (see /ASSET_CREDITS.md). The patient welcome
++ * illustration is AI-generated artwork supplied by the project team.
+  *
+  * Do not hotlink external images, do not describe stock-photo subjects as
+  * real PhysioAI patients or clinicians, and never place photography inside the
+@@ -19,25 +20,31 @@ export const IMAGES = {
+   landingHero: {
+     src: "/images/landing-hero.webp",
+     alt: "A physiotherapist in light-blue clinical scrubs guiding a seated patient through an upper-body movement exercise in a bright clinic room.",
+-    width: 1200,
+-    height: 800,
++    width: 612,
++    height: 408,
+   },
+   patientHome: {
+     src: "/images/patient-home.webp",
+     alt: "A woman in comfortable clothing seated on a sofa in a bright living room, looking at a tablet before a home session.",
++    width: 444,
++    height: 612,
++  },
++  patientWelcome: {
++    src: "/images/physio-guidance-illustration.webp",
++    alt: "Illustration of a physiotherapist gently supporting an older man’s arm as he lifts it to the side while seated in a bright treatment room.",
+     width: 1200,
+-    height: 860,
++    height: 900,
+   },
+   patientSignIn: {
+     src: "/images/patient-login.webp",
+     alt: "A smiling older adult seated comfortably at home in a bright living room.",
+-    width: 1200,
+-    height: 801,
++    width: 554,
++    height: 554,
+   },
+   clinicianSignIn: {
+     src: "/images/clinician-login.webp",
+     alt: "A clinician in a white coat and light-blue shirt reviewing information on a laptop at a clean clinic desk.",
+-    width: 1200,
+-    height: 800,
++    width: 547,
++    height: 365,
+   },
+ } as const satisfies Record<string, BrandImage>;
+diff --git a/src/pages/clinic-dashboard.tsx b/src/pages/clinic-dashboard.tsx
+index 23e6f57..d10b69b 100644
+--- a/src/pages/clinic-dashboard.tsx
++++ b/src/pages/clinic-dashboard.tsx
+@@ -1,16 +1,24 @@
++import { useRef, useState } from "react";
+ import { Link } from "@tanstack/react-router";
+ import {
+   Activity,
++  AlertCircle,
+   AlertTriangle,
+   ArrowRight,
++  BarChart3,
+   CalendarDays,
+   CheckCircle2,
++  ChevronDown,
+   ClipboardCheck,
++  ListChecks,
++  UserCheck,
+   Users,
+ } from "lucide-react";
+-import { EXERCISE_LABELS, getPhysio } from "@/api";
++import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
++import { EXERCISE_LABELS, getPhysio, type Session } from "@/api";
+ import { loadPatientSummaries } from "@/lib/clinic-data";
+ import { useMockData } from "@/hooks/use-mock-data";
++import { Meter, MiniBars, SegmentBar, dailyCounts, localDayKey } from "@/components/mini-charts";
+ import {
+   Avatar,
+   DemoLabel,
+@@ -21,13 +29,38 @@ import {
+   StatusBadge,
+   formatDate,
+ } from "@/components/shared";
+-import { buttonVariants } from "@/components/ui/button";
++import { Button, buttonVariants } from "@/components/ui/button";
++import { cn } from "@/lib/utils";
++
++const QUEUE_PREVIEW = 5;
++
++function greeting() {
++  const hour = new Date().getHours();
++  return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
++}
++
++function coachingBadge(status: Session["insights"]["coaching"]["status"]) {
++  return status === "approved" ? (
++    <StatusBadge tone="good" label="Approved" />
++  ) : status === "rejected" ? (
++    <StatusBadge tone="neutral" label="Rejected" />
++  ) : (
++    <StatusBadge tone="warning" label="Pending review" />
++  );
++}
+ 
+ export function ClinicDashboardPage() {
+   const query = useMockData(async () => {
+     const [summaries, physio] = await Promise.all([loadPatientSummaries(), getPhysio()]);
+     return { summaries, physio };
+   });
++  const [showAllPending, setShowAllPending] = useState(false);
++  const queueRef = useRef<HTMLElement>(null);
++  const focusQueue = () => {
++    queueRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
++    queueRef.current?.focus({ preventScroll: true });
++  };
++
+   return (
+     <div className="page-enter">
+       <QueryState query={query}>
+@@ -39,12 +72,45 @@ export function ClinicDashboardPage() {
+           const pending = sessions
+             .filter((s) => s.insights.coaching.status === "pending_review")
+             .sort((a, b) => b.date.localeCompare(a.date));
++          const approved = sessions.filter((s) => s.insights.coaching.status === "approved").length;
++          const rejected = sessions.filter((s) => s.insights.coaching.status === "rejected").length;
+           const recent = [...sessions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+           const active = summaries.filter((s) => s.prescription);
+-          const today = new Date().toISOString().slice(0, 10);
+-          const todayCount = sessions.filter((s) => s.date.slice(0, 10) === today).length;
++          const withSessions = active.filter((s) => s.sessions.length > 0);
++          const meanAdherence = withSessions.length
++            ? Math.round(
++                withSessions.reduce((sum, s) => sum + s.adherence, 0) / withSessions.length,
++              )
++            : null;
++          const todayKey = localDayKey(new Date());
++          const todayCount = sessions.filter((s) => localDayKey(s.date) === todayKey).length;
++          const last7 = dailyCounts(
++            sessions.map((s) => s.date),
++            7,
++          );
++          const last7Total = last7.reduce((sum, d) => sum + d.count, 0);
++          const last14 = dailyCounts(
++            sessions.map((s) => s.date),
++            14,
++          ).map((d) => ({
++            day: d.date.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
++            sessions: d.count,
++          }));
++          const last14Total = last14.reduce((sum, d) => sum + d.sessions, 0);
++          const busiest = last14.reduce((best, d) => (d.sessions > best.sessions ? d : best), {
++            day: "",
++            sessions: 0,
++          });
++          const exerciseMix = (["elbow_flexion", "shoulder_abduction"] as const).map(
++            (exercise) => ({
++              exercise,
++              count: active.filter((s) => s.prescription?.exercise === exercise).length,
++            }),
++          );
+           const nameOf = (patientId: string) =>
+             summaries.find((p) => p.patient.id === patientId)?.patient.name ?? patientId;
++          const queue = showAllPending ? pending : pending.slice(0, QUEUE_PREVIEW);
++
+           return (
+             <>
+               <PageHeader
+@@ -55,11 +121,14 @@ export function ClinicDashboardPage() {
+                   year: "numeric",
+                 })}
+                 title="Clinical overview"
+-                description={`Welcome back, ${physio.name}. Here is what needs your attention today.`}
++                description={`${greeting()}, ${physio.name}. Here is what needs your attention today.`}
+                 action={
+                   <>
+                     <DemoLabel />
+-                    <Link to="/clinic/patients" className={buttonVariants({ variant: "outline" })}>
++                    <Link
++                      to="/clinic/patients"
++                      className={buttonVariants({ variant: "outline", className: "group" })}
++                    >
+                       <Users />
+                       All patients
+                     </Link>
+@@ -67,230 +136,568 @@ export function ClinicDashboardPage() {
+                 }
+               />
+ 
+-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
++              <div className="bento">
++                {/* Row 1 — KPI cards */}
+                 <MetricCard
+-                  size="compact"
++                  variant="visual"
++                  className="self-stretch md:col-span-3 xl:col-span-3"
+                   label="Total patients"
+                   value={summaries.length}
+-                  detail={`${active.length} with active prescriptions`}
+                   icon={<Users />}
++                  detail={`${active.length} with an active prescription`}
++                  visual={
++                    <SegmentBar
++                      label="Patients by prescription status"
++                      segments={[
++                        { label: "Active", value: active.length, className: "bg-role" },
++                        {
++                          label: "Awaiting prescription",
++                          value: summaries.length - active.length,
++                          className: "bg-accent",
++                        },
++                      ]}
++                    />
++                  }
+                 />
+                 <MetricCard
+-                  size="compact"
++                  variant="visual"
++                  className="self-stretch md:col-span-3 xl:col-span-3"
+                   label="Active patients"
+                   value={active.length}
+-                  detail={`${Math.round(active.reduce((sum, s) => sum + s.adherence, 0) / Math.max(1, active.length))}% mean repetition adherence`}
+-                  icon={<CheckCircle2 />}
++                  icon={<UserCheck />}
++                  detail={
++                    meanAdherence === null
++                      ? "No recorded sessions yet, so adherence can’t be measured."
++                      : `Mean repetition adherence across ${withSessions.length} ${withSessions.length === 1 ? "patient" : "patients"} with sessions`
++                  }
++                  visual={
++                    meanAdherence === null ? null : (
++                      <div>
++                        <div className="mb-1.5 flex items-baseline justify-between text-xs font-semibold text-muted-foreground">
++                          <span>Completed vs prescribed reps</span>
++                          <span className="tabular text-sm text-heading">{meanAdherence}%</span>
++                        </div>
++                        <Meter value={meanAdherence} label="Mean repetition adherence" />
++                      </div>
++                    )
++                  }
+                 />
+                 <MetricCard
+-                  size="compact"
++                  variant="visual"
++                  className="self-stretch md:col-span-3 xl:col-span-3"
+                   label="Recorded sessions"
+                   value={sessions.length}
+-                  detail={`${sessions.filter((s) => Date.now() - new Date(s.date).getTime() < 7 * 86400000).length} in last 7 days · ${todayCount} today`}
+                   icon={<Activity />}
+-                />
+-                <MetricCard
+-                  size="compact"
+-                  label="Pending coaching reviews"
+-                  value={pending.length}
+-                  detail={
+-                    attention.length
+-                      ? `${attention.length} ${attention.length === 1 ? "patient needs" : "patients need"} attention`
+-                      : "Drafts awaiting your decision"
++                  detail={`${last7Total} in the last 7 days · ${todayCount} today`}
++                  visual={
++                    <MiniBars
++                      data={last7}
++                      label="Sessions recorded across all patients in the last 7 days"
++                    />
+                   }
+-                  icon={<ClipboardCheck />}
+                 />
+-              </div>
+ 
+-              <div className="mt-6 grid gap-6 xl:grid-cols-2">
+-                <section className="card-surface overflow-hidden" aria-labelledby="pending-title">
+-                  <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+-                    <div>
++                {/* Action-oriented review card */}
++                <section
++                  aria-labelledby="kpi-pending"
++                  className={cn(
++                    "card-surface flex flex-col self-stretch p-5 sm:p-6 md:col-span-3 xl:col-span-3",
++                    pending.length
++                      ? "border-warning/35 bg-gradient-to-b from-warning-soft/70 to-card"
++                      : "border-success/25 bg-gradient-to-b from-success-soft/60 to-card",
++                  )}
++                >
++                  <div className="flex items-start gap-3.5">
++                    <span
++                      className={cn(
++                        "icon-tile",
++                        pending.length
++                          ? "bg-warning-soft text-warning"
++                          : "bg-success-soft text-success",
++                      )}
++                      aria-hidden="true"
++                    >
++                      {pending.length ? <ClipboardCheck /> : <CheckCircle2 />}
++                    </span>
++                    <div className="min-w-0 flex-1">
+                       <h2
+-                        id="pending-title"
+-                        className="flex items-center gap-2 text-lg font-semibold"
++                        id="kpi-pending"
++                        className="text-sm font-semibold leading-5 text-muted-foreground"
+                       >
+-                        <ClipboardCheck className="size-5 text-role" aria-hidden="true" />
+                         Pending coaching reviews
+                       </h2>
+-                      <p className="text-sm text-muted-foreground">
+-                        Nothing reaches a patient until you approve it.
++                      <p className="tabular mt-1 text-[2rem] font-bold leading-none tracking-tight text-heading sm:text-[2.25rem]">
++                        {pending.length}
+                       </p>
+                     </div>
++                  </div>
++                  <div className="mt-3">
++                    <StatusBadge
++                      tone={pending.length ? "warning" : "good"}
++                      label={pending.length ? "Action needed" : "All reviewed"}
++                    />
++                  </div>
++                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
++                    {pending.length
++                      ? "AI-drafted guidance stays hidden from patients until you approve it."
++                      : "Every drafted message has been reviewed."}
++                  </p>
++                  {pending.length ? (
++                    <Button
++                      variant="outline"
++                      size="sm"
++                      className="group mt-auto w-full border-warning/40 bg-card"
++                      onClick={focusQueue}
++                    >
++                      Go to review queue
++                      <ArrowRight className="arrow-nudge size-4" aria-hidden="true" />
++                    </Button>
++                  ) : null}
++                </section>
++
++                {/* Row 2 — Review queue (7) and patients needing attention (5) */}
++                <section
++                  ref={queueRef}
++                  id="pending-reviews"
++                  tabIndex={-1}
++                  className="card-surface overflow-hidden scroll-mt-24 focus-visible:outline-offset-4 md:col-span-6 xl:col-span-7"
++                  aria-labelledby="pending-title"
++                >
++                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-soft/70 px-5 py-4 sm:px-6">
++                    <div className="flex min-w-0 items-center gap-3">
++                      <span className="icon-tile" aria-hidden="true">
++                        <ListChecks />
++                      </span>
++                      <div>
++                        <h2 id="pending-title" className="text-lg font-semibold">
++                          Coaching review queue
++                        </h2>
++                        <p className="text-sm text-muted-foreground">
++                          Nothing reaches a patient until you approve it.
++                        </p>
++                      </div>
++                    </div>
+                     <StatusBadge
+                       tone={pending.length ? "warning" : "good"}
+                       label={pending.length ? `${pending.length} waiting` : "All reviewed"}
+                     />
+                   </div>
+                   {pending.length ? (
+-                    <ul className="divide-y divide-border">
+-                      {pending.map((s) => (
+-                        <li key={s.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
+-                          <Avatar name={nameOf(s.patientId)} />
+-                          <div className="min-w-[9rem] flex-1">
+-                            <p className="font-semibold">{nameOf(s.patientId)}</p>
+-                            <p className="text-sm text-muted-foreground">
+-                              {EXERCISE_LABELS[s.exercise]} ·{" "}
+-                              {formatDate(s.date, { day: "numeric", month: "short" })} · {s.id}
+-                            </p>
+-                          </div>
+-                          {s.insights.review.needsPhysioAttention ? (
+-                            <StatusBadge tone="danger" label="Risk flag" />
+-                          ) : null}
+-                          <Link
+-                            to="/clinic/sessions/$sessionId"
+-                            params={{ sessionId: s.id }}
+-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+-                            aria-label={`Review session for ${nameOf(s.patientId)}`}
++                    <>
++                      <ul className="divide-y divide-border">
++                        {queue.map((s) => {
++                          const flagged = s.insights.review.needsPhysioAttention;
++                          return (
++                            <li
++                              key={s.id}
++                              className="row-hover flex min-h-[5rem] items-center gap-4 px-5 py-3.5 sm:px-6"
++                            >
++                              <Avatar name={nameOf(s.patientId)} className="hidden sm:grid" />
++                              <div className="min-w-0 flex-1">
++                                <p className="font-semibold text-heading">{nameOf(s.patientId)}</p>
++                                <p className="text-sm text-muted-foreground">
++                                  {EXERCISE_LABELS[s.exercise]} ·{" "}
++                                  {formatDate(s.date, { day: "numeric", month: "short" })} ·{" "}
++                                  <span className="tabular">{s.id}</span>
++                                </p>
++                                <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
++                                  <StatusBadge tone="warning" label="Pending review" />
++                                  {flagged ? <StatusBadge tone="danger" label="Risk flag" /> : null}
++                                </div>
++                              </div>
++                              <Link
++                                to="/clinic/sessions/$sessionId"
++                                params={{ sessionId: s.id }}
++                                className={buttonVariants({
++                                  size: "sm",
++                                  className: "group shrink-0",
++                                })}
++                                aria-label={`Review session for ${nameOf(s.patientId)}`}
++                              >
++                                Review
++                                <ArrowRight className="arrow-nudge size-4" aria-hidden="true" />
++                              </Link>
++                            </li>
++                          );
++                        })}
++                      </ul>
++                      {pending.length > QUEUE_PREVIEW ? (
++                        <div className="border-t border-border px-5 py-3 sm:px-6">
++                          <Button
++                            variant="ghost"
++                            size="sm"
++                            aria-expanded={showAllPending}
++                            onClick={() => setShowAllPending((v) => !v)}
+                           >
+-                            Review
+-                            <ArrowRight className="size-4" />
+-                          </Link>
+-                        </li>
+-                      ))}
+-                    </ul>
++                            <ChevronDown
++                              className={cn(
++                                "size-4 transition-transform",
++                                showAllPending && "rotate-180",
++                              )}
++                              aria-hidden="true"
++                            />
++                            {showAllPending
++                              ? "Show fewer"
++                              : `Show all ${pending.length} pending reviews`}
++                          </Button>
++                        </div>
++                      ) : null}
++                    </>
+                   ) : (
+                     <div className="p-5">
+                       <EmptyState
+-                        title="No drafts waiting"
++                        icon={<CheckCircle2 />}
++                        title="All caught up"
+                         message="New AI-drafted coaching appears here after patients save sessions."
+                       />
+                     </div>
+                   )}
+                 </section>
+ 
+-                <section className="card-surface overflow-hidden" aria-labelledby="attention-title">
+-                  <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+-                    <div>
+-                      <h2
+-                        id="attention-title"
+-                        className="flex items-center gap-2 text-lg font-semibold"
+-                      >
+-                        <AlertTriangle className="size-5 text-warning" aria-hidden="true" />
+-                        Patients needing attention
+-                      </h2>
+-                      <p className="text-sm text-muted-foreground">Sorted by urgency.</p>
++                <section
++                  className="card-surface overflow-hidden md:col-span-6 xl:col-span-5"
++                  aria-labelledby="attention-title"
++                >
++                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-soft/70 px-5 py-4 sm:px-6">
++                    <div className="flex min-w-0 items-center gap-3">
++                      <span className="icon-tile bg-warning-soft text-warning" aria-hidden="true">
++                        <AlertTriangle />
++                      </span>
++                      <div>
++                        <h2 id="attention-title" className="text-lg font-semibold">
++                          Patients needing attention
++                        </h2>
++                        <p className="text-sm text-muted-foreground">Highest urgency first.</p>
++                      </div>
+                     </div>
++                    {attention.length ? (
++                      <StatusBadge
++                        tone="neutral"
++                        label={`${attention.length} ${attention.length === 1 ? "patient" : "patients"}`}
++                      />
++                    ) : null}
+                   </div>
+                   {attention.length ? (
+                     <ul className="divide-y divide-border">
+-                      {attention.map((s) => (
+-                        <li key={s.patient.id}>
+-                          <Link
+-                            to="/clinic/patients/$patientId"
+-                            params={{ patientId: s.patient.id }}
+-                            className="group flex min-h-[4.75rem] items-center gap-3 px-5 py-3.5 transition-colors hover:bg-role-soft/45"
+-                          >
+-                            <Avatar
+-                              name={s.patient.name}
+-                              tone={s.urgency >= 3 ? "danger" : "warning"}
+-                            />
+-                            <div className="min-w-0 flex-1">
+-                              <p className="font-semibold text-heading">{s.patient.name}</p>
+-                              <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+-                                {s.urgency >= 3 ? (
+-                                  <StatusBadge tone="danger" label="High" />
++                      {attention.map((s) => {
++                        const high = s.urgency >= 3;
++                        return (
++                          <li key={s.patient.id}>
++                            <Link
++                              to="/clinic/patients/$patientId"
++                              params={{ patientId: s.patient.id }}
++                              className="group row-hover relative flex items-start gap-3.5 px-5 py-4 sm:px-6"
++                              aria-label={`View ${s.patient.name}: ${high ? "high urgency" : "check in"}, ${s.attention}`}
++                            >
++                              <span
++                                className={cn(
++                                  "absolute inset-y-3 left-0 w-1 rounded-r-full",
++                                  high ? "bg-danger" : "bg-warning",
++                                )}
++                                aria-hidden="true"
++                              />
++                              <span
++                                className={cn(
++                                  "mt-0.5 grid size-9 shrink-0 place-items-center rounded-full",
++                                  high
++                                    ? "bg-danger-soft text-danger"
++                                    : "bg-warning-soft text-warning",
++                                )}
++                                aria-hidden="true"
++                              >
++                                {high ? (
++                                  <AlertCircle className="size-[1.15rem]" />
+                                 ) : (
+-                                  <StatusBadge tone="warning" label="Check in" />
++                                  <AlertTriangle className="size-[1.15rem]" />
+                                 )}
+-                                <span className="truncate">{s.attention}</span>
+-                              </p>
+-                            </div>
+-                            <ArrowRight
+-                              className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-role"
+-                              aria-hidden="true"
+-                            />
+-                          </Link>
+-                        </li>
+-                      ))}
++                              </span>
++                              <div className="min-w-0 flex-1">
++                                <div className="flex flex-wrap items-center gap-2">
++                                  <p className="font-semibold text-heading">{s.patient.name}</p>
++                                  <StatusBadge
++                                    tone={high ? "danger" : "warning"}
++                                    label={high ? "High urgency" : "Check in"}
++                                  />
++                                </div>
++                                {/* Full reason, never truncated */}
++                                <p className="mt-1 text-sm leading-6 text-foreground">
++                                  {s.attention}
++                                </p>
++                                <p className="mt-0.5 text-xs text-muted-foreground">
++                                  {s.prescription
++                                    ? EXERCISE_LABELS[s.prescription.exercise]
++                                    : "No prescription"}
++                                  {s.latest
++                                    ? ` · last session ${formatDate(s.latest.date, { day: "numeric", month: "short" })}`
++                                    : ""}
++                                </p>
++                              </div>
++                              <span
++                                className="mt-1 hidden items-center gap-1 text-sm font-semibold text-role sm:flex"
++                                aria-hidden="true"
++                              >
++                                View
++                                <ArrowRight className="arrow-nudge size-4" />
++                              </span>
++                            </Link>
++                          </li>
++                        );
++                      })}
+                     </ul>
+                   ) : (
+                     <div className="p-5">
+                       <EmptyState
++                        icon={<CheckCircle2 />}
+                         title="No attention flags"
+                         message="No patients currently have review flags or missed sessions."
+                       />
+                     </div>
+                   )}
+                 </section>
+-              </div>
+ 
+-              <section className="card-surface mt-6 overflow-hidden" aria-labelledby="recent-title">
+-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
+-                  <h2 id="recent-title" className="flex items-center gap-2 text-lg font-semibold">
+-                    <CalendarDays className="size-5 text-role" aria-hidden="true" />
+-                    Recent sessions
+-                  </h2>
+-                  <span className="text-sm text-muted-foreground">
+-                    Today’s activity: {todayCount} {todayCount === 1 ? "session" : "sessions"}{" "}
+-                    recorded
+-                  </span>
+-                </div>
+-                <div className="relative overflow-x-auto">
+-                  <table className="w-full min-w-[640px] text-left text-[0.95rem]">
+-                    <caption className="sr-only">Most recently recorded sessions</caption>
+-                    <thead className="bg-surface-soft text-sm text-muted-foreground">
+-                      <tr>
+-                        {[
+-                          "Patient",
+-                          "Exercise",
+-                          "Date",
+-                          "Repetitions",
+-                          "Measured range",
+-                          "Coaching",
+-                          "",
+-                        ].map((h) => (
+-                          <th key={h} scope="col" className="px-5 py-3 font-medium">
+-                            {h || <span className="sr-only">Actions</span>}
++                {/* Row 3 — derived activity information from existing session data */}
++                <section
++                  className="card-surface p-5 sm:p-6 md:col-span-6 xl:col-span-7"
++                  aria-labelledby="activity-title"
++                >
++                  <div className="flex flex-wrap items-start justify-between gap-3">
++                    <div className="flex items-center gap-3">
++                      <span className="icon-tile" aria-hidden="true">
++                        <BarChart3 />
++                      </span>
++                      <div>
++                        <h2 id="activity-title" className="text-lg font-semibold">
++                          Session activity
++                        </h2>
++                        <p className="text-sm text-muted-foreground">
++                          Sessions recorded per day, all patients, last 14 days.
++                        </p>
++                      </div>
++                    </div>
++                    <p className="tabular text-sm text-muted-foreground">
++                      <span className="text-xl font-bold text-heading">{last14Total}</span> sessions
++                    </p>
++                  </div>
++                  <div className="mt-4 h-48" aria-hidden="true">
++                    <ResponsiveContainer width="100%" height="100%">
++                      <BarChart data={last14} margin={{ top: 6, right: 4, left: -24, bottom: 0 }}>
++                        <CartesianGrid stroke="var(--color-border)" vertical={false} />
++                        <XAxis
++                          dataKey="day"
++                          tick={{ fill: "var(--color-muted-foreground)", fontSize: 11 }}
++                          tickLine={false}
++                          axisLine={{ stroke: "var(--color-border)" }}
++                          interval="preserveStartEnd"
++                          minTickGap={18}
++                        />
++                        <YAxis
++                          allowDecimals={false}
++                          tick={{ fill: "var(--color-muted-foreground)", fontSize: 11 }}
++                          tickLine={false}
++                          axisLine={false}
++                        />
++                        <Tooltip
++                          cursor={{ fill: "var(--color-role-soft)" }}
++                          contentStyle={{
++                            background: "var(--color-card)",
++                            border: "1px solid var(--color-border)",
++                            borderRadius: 12,
++                            fontSize: 13,
++                            boxShadow: "var(--shadow-raised)",
++                          }}
++                          formatter={(value) => [value, "Sessions"]}
++                        />
++                        <Bar
++                          dataKey="sessions"
++                          fill="var(--color-role)"
++                          radius={[6, 6, 0, 0]}
++                          maxBarSize={26}
++                          isAnimationActive={false}
++                        />
++                      </BarChart>
++                    </ResponsiveContainer>
++                  </div>
++                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
++                    <span className="font-semibold text-heading">Summary: </span>
++                    {last14Total
++                      ? `${last14Total} sessions in the last 14 days; most on ${busiest.day} (${busiest.sessions}). ${todayCount} recorded today.`
++                      : "No sessions recorded in the last 14 days."}
++                  </p>
++                </section>
++
++                <section
++                  className="card-surface flex flex-col gap-6 p-5 sm:p-6 md:col-span-6 xl:col-span-5"
++                  aria-labelledby="coaching-status-title"
++                >
++                  <div>
++                    <h2 id="coaching-status-title" className="text-lg font-semibold">
++                      Coaching decisions
++                    </h2>
++                    <p className="text-sm text-muted-foreground">
++                      Status of AI-drafted guidance across all recorded sessions.
++                    </p>
++                    <SegmentBar
++                      className="mt-4"
++                      label="Coaching decisions"
++                      segments={[
++                        { label: "Approved", value: approved, className: "bg-success" },
++                        { label: "Pending", value: pending.length, className: "bg-warning" },
++                        { label: "Rejected", value: rejected, className: "bg-input" },
++                      ]}
++                    />
++                  </div>
++                  <div className="border-t border-border pt-5">
++                    <h3 className="text-sm font-semibold text-heading">
++                      Active prescriptions by exercise
++                    </h3>
++                    <ul className="mt-3 space-y-3">
++                      {exerciseMix.map((item) => (
++                        <li key={item.exercise}>
++                          <div className="mb-1.5 flex items-baseline justify-between text-sm">
++                            <span>{EXERCISE_LABELS[item.exercise]}</span>
++                            <span className="tabular font-semibold text-heading">
++                              {item.count} {item.count === 1 ? "patient" : "patients"}
++                            </span>
++                          </div>
++                          <Meter
++                            value={active.length ? (item.count / active.length) * 100 : 0}
++                            label={`${EXERCISE_LABELS[item.exercise]}: ${item.count} of ${active.length} active patients`}
++                          />
++                        </li>
++                      ))}
++                    </ul>
++                  </div>
++                </section>
++
++                {/* Row 4 — Recent sessions */}
++                <section
++                  className="card-surface overflow-hidden md:col-span-6 xl:col-span-12"
++                  aria-labelledby="recent-title"
++                >
++                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
++                    <div className="flex items-center gap-3">
++                      <span className="icon-tile" aria-hidden="true">
++                        <CalendarDays />
++                      </span>
++                      <h2 id="recent-title" className="text-lg font-semibold">
++                        Recent sessions
++                      </h2>
++                    </div>
++                    <span className="text-sm text-muted-foreground">
++                      Today: {todayCount} {todayCount === 1 ? "session" : "sessions"} recorded
++                    </span>
++                  </div>
++                  {/* Desktop / tablet table */}
++                  <div className="relative hidden overflow-x-auto xl:block">
++                    <table className="w-full text-left text-[0.95rem]">
++                      <caption className="sr-only">Most recently recorded sessions</caption>
++                      <thead className="bg-role-soft/60 text-[0.8125rem] font-semibold text-role-soft-foreground">
++                        <tr>
++                          <th scope="col" className="px-6 py-3 font-semibold">
++                            Patient
++                          </th>
++                          <th scope="col" className="px-4 py-3 font-semibold">
++                            Exercise
++                          </th>
++                          <th scope="col" className="px-4 py-3 font-semibold">
++                            Date
++                          </th>
++                          <th scope="col" className="px-4 py-3 text-right font-semibold">
++                            Repetitions
++                          </th>
++                          <th scope="col" className="px-4 py-3 text-right font-semibold">
++                            Measured range
+                           </th>
++                          <th scope="col" className="px-4 py-3 font-semibold">
++                            Coaching
++                          </th>
++                          <th scope="col" className="px-6 py-3 text-right">
++                            <span className="sr-only">Actions</span>
++                          </th>
++                        </tr>
++                      </thead>
++                      <tbody className="divide-y divide-border">
++                        {recent.map((s) => (
++                          <tr key={s.id} className="row-hover">
++                            <td className="px-6 py-3.5">
++                              <div className="flex items-center gap-3">
++                                <Avatar name={nameOf(s.patientId)} className="size-8 text-xs" />
++                                <span className="font-medium text-heading">
++                                  {nameOf(s.patientId)}
++                                </span>
++                              </div>
++                            </td>
++                            <td className="px-4 py-3.5">{EXERCISE_LABELS[s.exercise]}</td>
++                            <td className="tabular px-4 py-3.5 text-muted-foreground">
++                              {formatDate(s.date, { day: "numeric", month: "short" })}
++                            </td>
++                            <td className="tabular px-4 py-3.5 text-right">{s.totalReps}</td>
++                            <td className="tabular px-4 py-3.5 text-right font-medium">
++                              {s.meanRom}°
++                            </td>
++                            <td className="px-4 py-3.5">
++                              {coachingBadge(s.insights.coaching.status)}
++                            </td>
++                            <td className="px-6 py-2.5 text-right">
++                              <Link
++                                to="/clinic/sessions/$sessionId"
++                                params={{ sessionId: s.id }}
++                                className={buttonVariants({
++                                  variant: "outline",
++                                  size: "sm",
++                                  className: "group",
++                                })}
++                                aria-label={`Open session ${s.id} for ${nameOf(s.patientId)}`}
++                              >
++                                Open
++                                <ArrowRight className="arrow-nudge size-4" aria-hidden="true" />
++                              </Link>
++                            </td>
++                          </tr>
+                         ))}
+-                      </tr>
+-                    </thead>
+-                    <tbody className="divide-y divide-border">
+-                      {recent.map((s) => (
+-                        <tr key={s.id} className="hover:bg-surface-soft">
+-                          <td className="px-5 py-3 font-medium">{nameOf(s.patientId)}</td>
+-                          <td className="px-5 py-3">{EXERCISE_LABELS[s.exercise]}</td>
+-                          <td className="tabular px-5 py-3">
+-                            {formatDate(s.date, { day: "numeric", month: "short" })}
+-                          </td>
+-                          <td className="tabular px-5 py-3">{s.totalReps}</td>
+-                          <td className="tabular px-5 py-3">{s.meanRom}°</td>
+-                          <td className="px-5 py-3">
+-                            <StatusBadge
+-                              tone={
+-                                s.insights.coaching.status === "approved"
+-                                  ? "good"
+-                                  : s.insights.coaching.status === "rejected"
+-                                    ? "neutral"
+-                                    : "warning"
+-                              }
+-                              label={
+-                                s.insights.coaching.status === "approved"
+-                                  ? "Approved"
+-                                  : s.insights.coaching.status === "rejected"
+-                                    ? "Rejected"
+-                                    : "Pending"
+-                              }
++                      </tbody>
++                    </table>
++                  </div>
++                  {/* Mobile stacked cards */}
++                  <ul className="divide-y divide-border md:grid md:grid-cols-2 md:divide-y-0 md:gap-px md:bg-border xl:hidden">
++                    {recent.map((s) => (
++                      <li key={s.id}>
++                        <Link
++                          to="/clinic/sessions/$sessionId"
++                          params={{ sessionId: s.id }}
++                          className="group row-hover block h-full bg-card px-5 py-4"
++                        >
++                          <div className="flex items-center gap-3">
++                            <Avatar name={nameOf(s.patientId)} className="size-9 text-xs" />
++                            <div className="min-w-0 flex-1">
++                              <p className="font-semibold text-heading">{nameOf(s.patientId)}</p>
++                              <p className="text-sm text-muted-foreground">
++                                {EXERCISE_LABELS[s.exercise]} ·{" "}
++                                {formatDate(s.date, { day: "numeric", month: "short" })}
++                              </p>
++                            </div>
++                            <ArrowRight
++                              className="arrow-nudge size-5 text-muted-foreground"
++                              aria-hidden="true"
+                             />
+-                          </td>
+-                          <td className="px-5 py-2 text-right">
+-                            <Link
+-                              to="/clinic/sessions/$sessionId"
+-                              params={{ sessionId: s.id }}
+-                              className={buttonVariants({ variant: "link" })}
+-                              aria-label={`Open session ${s.id}`}
+-                            >
+-                              Open
+-                              <ArrowRight className="size-4" />
+-                            </Link>
+-                          </td>
+-                        </tr>
+-                      ))}
+-                    </tbody>
+-                  </table>
+-                </div>
+-              </section>
++                          </div>
++                          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
++                            <span className="tabular">
++                              <span className="text-muted-foreground">Reps </span>
++                              <span className="font-semibold text-heading">{s.totalReps}</span>
++                            </span>
++                            <span className="tabular">
++                              <span className="text-muted-foreground">Range </span>
++                              <span className="font-semibold text-heading">{s.meanRom}°</span>
++                            </span>
++                            {coachingBadge(s.insights.coaching.status)}
++                          </div>
++                        </Link>
++                      </li>
++                    ))}
++                  </ul>
++                </section>
++              </div>
+             </>
+           );
+         }}
+diff --git a/src/pages/clinic-patients.tsx b/src/pages/clinic-patients.tsx
+index f941dc1..1838e0b 100644
+--- a/src/pages/clinic-patients.tsx
++++ b/src/pages/clinic-patients.tsx
+@@ -284,7 +284,7 @@ export function ClinicPatientsPage() {
+                             to="/clinic/patients/$patientId"
+                             params={{ patientId: s.patient.id }}
+                             aria-label={`View details for ${s.patient.name}`}
+-                            className="group inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-sm font-semibold text-heading transition-colors hover:border-[#8bb6e3] hover:bg-role-soft hover:text-role"
++                            className="group inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-sm font-semibold text-heading transition-colors hover:border-border-hover hover:bg-role-soft hover:text-role"
+                           >
+                             View details
+                             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+diff --git a/src/pages/patient-home.tsx b/src/pages/patient-home.tsx
+index ce6a0e7..a0aae15 100644
+--- a/src/pages/patient-home.tsx
++++ b/src/pages/patient-home.tsx
+@@ -1,22 +1,25 @@
+ import { useState } from "react";
+ import { Link } from "@tanstack/react-router";
+ import {
++  Activity,
+   ArrowRight,
+   CalendarCheck2,
++  CalendarRange,
++  Camera,
+   Clock3,
+   Hand,
+   LineChart as LineChartIcon,
+-  Mail,
++  MessageSquareQuote,
+   MessageSquareText,
+   Play,
+   Repeat,
+   Target,
+-  TrendingUp,
+ } from "lucide-react";
+ import {
++  Area,
+   CartesianGrid,
++  ComposedChart,
+   Line,
+-  LineChart,
+   ReferenceLine,
+   ResponsiveContainer,
+   Tooltip,
+@@ -25,6 +28,7 @@ import {
+ } from "recharts";
+ import { EXERCISE_LABELS, getPatientMessages, getPatientSessions, getPrescription } from "@/api";
+ import { useAuth } from "@/components/auth";
++import { ActivityStrip, MiniBars, Sparkline, dailyCounts } from "@/components/mini-charts";
+ import { PoseDiagram } from "@/components/pose-diagram";
+ import { rangeSummary } from "@/components/progress-charts";
+ import {
+@@ -42,14 +46,6 @@ import { useMockData } from "@/hooks/use-mock-data";
+ import { IMAGES } from "@/lib/images";
+ import { cn } from "@/lib/utils";
+ 
+-/** Number of distinct days with a recorded session in the last `days` days. No streaks, no penalties. */
+-function activeDays(dates: string[], days = 14) {
+-  const since = Date.now() - days * 86400000;
+-  return new Set(
+-    dates.filter((date) => new Date(date).getTime() >= since).map((date) => date.slice(0, 10)),
+-  ).size;
+-}
+-
+ function timeGreeting() {
+   const hour = new Date().getHours();
+   if (hour < 12) return "Good morning";
+@@ -57,6 +53,28 @@ function timeGreeting() {
+   return "Good evening";
+ }
+ 
++type ChartPoint = { date: string; fullDate: string; rom: number };
++
++function ChartTooltip({
++  active,
++  payload,
++}: {
++  active?: boolean;
++  payload?: { payload: ChartPoint }[];
++}) {
++  const point = payload?.[0]?.payload;
++  if (!active || !point) return null;
++  return (
++    <div className="rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-[var(--shadow-raised)]">
++      <p className="text-xs font-medium text-muted-foreground">{point.fullDate}</p>
++      <p className="tabular mt-0.5 text-base font-bold text-heading">
++        {point.rom}°{" "}
++        <span className="text-xs font-medium text-muted-foreground">measured range</span>
++      </p>
++    </div>
++  );
++}
++
+ export function PatientHomePage() {
+   const auth = useAuth();
+   const [chartWindow, setChartWindow] = useState<"recent" | "all">("all");
+@@ -69,400 +87,577 @@ export function PatientHomePage() {
+     return { prescription, sessions, messages };
+   }, [auth.userId]);
+   const firstName = auth.name.split(" ")[0] ?? auth.name;
++  const today = new Date().toLocaleDateString("en-GB", {
++    weekday: "long",
++    day: "numeric",
++    month: "long",
++  });
+ 
+   return (
+-    <div className="page-enter space-y-6 lg:space-y-8">
+-      {/* Page title and compact profile */}
+-      <header className="flex flex-wrap items-center justify-between gap-4">
+-        <div className="min-w-0">
+-          <h1 className="text-[1.75rem] font-bold tracking-tight text-heading sm:text-[2.125rem]">
+-            {timeGreeting()}, {firstName}
+-          </h1>
+-          <p className="mt-1.5 text-base leading-7 text-muted-foreground sm:text-lg">
+-            Let’s take your next step towards better movement.
+-          </p>
+-        </div>
+-        <div className="hidden items-center gap-3 rounded-2xl border border-border bg-card px-4 py-2.5 shadow-[var(--shadow-card)] sm:flex">
+-          <Avatar name={auth.name} className="size-9 text-xs" />
+-          <div className="leading-tight">
+-            <p className="text-sm font-semibold text-heading">{auth.name}</p>
+-            <p className="tabular text-xs text-muted-foreground">Patient ID · {auth.userId}</p>
+-          </div>
+-        </div>
++    <div className="page-enter">
++      {/* Compact dashboard header. The profile lives in the sidebar (desktop) or top bar (mobile) only. */}
++      <header className="mb-6 sm:mb-8">
++        <p className="text-sm font-semibold text-role">{today}</p>
++        <h1 className="mt-1 text-[1.75rem] font-bold tracking-tight text-heading sm:text-[2.25rem]">
++          {timeGreeting()}, {firstName}
++        </h1>
++        <p className="mt-1.5 text-base leading-7 text-muted-foreground sm:text-lg">
++          Let’s take your next step towards better movement.
++        </p>
+       </header>
+ 
+       <QueryState query={query} loading={<LoadingSkeleton rows={3} />}>
+         {({ prescription, sessions, messages }) => {
+-          const latest = sessions[0];
+-          const recentDays = activeDays(sessions.map((session) => session.date));
++          // Never assume the API order: sort chronologically before choosing "latest".
++          const chronological = [...sessions].sort(
++            (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
++          );
++          const latest = chronological.at(-1);
++          const target = prescription?.targetRom ?? null;
++          const last7 = dailyCounts(
++            sessions.map((s) => s.date),
++            7,
++          );
++          const last14 = dailyCounts(
++            sessions.map((s) => s.date),
++            14,
++          );
++          const activeDays = last14.filter((d) => d.count > 0).length;
++          const unread = messages.filter((m) => !m.read).length;
+           const message = messages[0];
+-          const sortedSessions = [...sessions].sort((a, b) => a.date.localeCompare(b.date));
+-          const filteredSessions =
+-            chartWindow === "recent" ? sortedSessions.slice(-4) : sortedSessions;
+-          const chartPoints = filteredSessions.map((s) => ({
++          const windowed = chartWindow === "recent" ? chronological.slice(-4) : chronological;
++          const chartPoints: ChartPoint[] = windowed.map((s) => ({
+             date: new Date(s.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
++            fullDate: new Date(s.date).toLocaleDateString("en-GB", {
++              weekday: "short",
++              day: "numeric",
++              month: "long",
++            }),
+             rom: s.meanRom,
+           }));
+-          const targetRom = prescription?.targetRom ?? 120;
+ 
+           return (
+-            <div className="space-y-6 lg:space-y-8">
+-              {/* Primary action card first on mobile so Start exercise is immediately reachable */}
+-              <div className="grid gap-6 lg:grid-cols-12">
+-                {!prescription ? (
+-                  <div className="lg:col-span-8">
+-                    <EmptyState
+-                      icon={<Clock3 />}
+-                      title="Your physiotherapist is preparing your exercise"
+-                      message="There’s nothing you need to do yet. When your physiotherapist adds your first exercise, it will appear here with clear instructions."
+-                      action={
+-                        <Link
+-                          to="/patient/settings"
+-                          className={buttonVariants({ variant: "outline" })}
+-                        >
+-                          Adjust reading and display settings
+-                        </Link>
+-                      }
+-                    />
+-                  </div>
+-                ) : (
+-                  <Card variant="primary-action" className="overflow-hidden lg:col-span-8">
+-                    <section aria-labelledby="today-exercise">
+-                      <div className="grid md:grid-cols-[minmax(0,1fr)_16.5rem]">
+-                        <div className="flex flex-col justify-between p-5 sm:p-7">
+-                          <div>
+-                            <span className="inline-flex items-center gap-2 rounded-full bg-card/90 px-3 py-1 text-xs font-semibold text-role ring-1 ring-role/15">
+-                              <span className="size-1.5 rounded-full bg-role" aria-hidden="true" />
+-                              Today’s prescribed exercise
+-                            </span>
+-                            <h2
+-                              id="today-exercise"
+-                              className="mt-3 text-[1.5rem] font-bold tracking-tight text-heading sm:text-[1.875rem]"
+-                            >
+-                              {EXERCISE_LABELS[prescription.exercise]}
+-                            </h2>
+-                            <dl className="mt-5 grid max-w-md grid-cols-2 gap-3">
+-                              <div className="rounded-xl border border-border bg-card/95 p-3.5 shadow-xs">
+-                                <dt className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+-                                  <Repeat className="size-4 text-role" aria-hidden="true" />
+-                                  Repetitions
+-                                </dt>
+-                                <dd className="tabular mt-1 text-2xl font-bold text-heading">
+-                                  {prescription.targetReps}
+-                                </dd>
+-                              </div>
+-                              <div className="rounded-xl border border-border bg-card/95 p-3.5 shadow-xs">
+-                                <dt className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+-                                  <Target className="size-4 text-role" aria-hidden="true" />
+-                                  Target range
+-                                </dt>
+-                                <dd className="tabular mt-1 text-2xl font-bold text-heading">
+-                                  {prescription.targetRom}°
+-                                </dd>
+-                              </div>
+-                            </dl>
+-                            {prescription.notes ? (
+-                              <div className="mt-5 rounded-xl border border-border/80 border-l-4 border-l-role bg-card/90 px-4 py-3">
+-                                <p className="text-sm font-semibold text-heading">
+-                                  Instructions from your physiotherapist
+-                                </p>
+-                                <p className="mt-1 text-[0.95rem] leading-6 text-foreground">
+-                                  {prescription.notes}
+-                                </p>
+-                              </div>
+-                            ) : null}
+-                          </div>
++            <div className="bento">
++              {/* A. Prescribed exercise — the most important element, first on every screen size */}
++              {!prescription ? (
++                <div className="md:col-span-6 xl:col-span-8">
++                  <EmptyState
++                    icon={<Clock3 />}
++                    title="Your physiotherapist is preparing your exercise"
++                    message="There’s nothing you need to do yet. When your physiotherapist adds your first exercise, it will appear here with clear instructions."
++                    action={
++                      <Link
++                        to="/patient/settings"
++                        className={buttonVariants({ variant: "outline" })}
++                      >
++                        Adjust reading and display settings
++                      </Link>
++                    }
++                  />
++                </div>
++              ) : (
++                <Card
++                  variant="primary-action"
++                  className="overflow-hidden md:col-span-6 xl:col-span-8"
++                >
++                  <section
++                    aria-labelledby="today-exercise"
++                    className="grid md:grid-cols-[minmax(0,1fr)_15rem] xl:grid-cols-[minmax(0,1fr)_17rem]"
++                  >
++                    <div className="flex flex-col p-6 sm:p-7">
++                      <span className="inline-flex w-fit items-center gap-2 rounded-full bg-card/90 px-3 py-1 text-xs font-semibold text-role ring-1 ring-role/15">
++                        <span className="size-1.5 rounded-full bg-role" aria-hidden="true" />
++                        Your prescribed exercise
++                      </span>
++                      <h2
++                        id="today-exercise"
++                        className="mt-3 text-[1.75rem] font-bold leading-tight tracking-tight text-heading sm:text-[2.125rem]"
++                      >
++                        {EXERCISE_LABELS[prescription.exercise]}
++                      </h2>
+ 
+-                          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+-                            <Link
+-                              to="/patient/setup"
+-                              className={buttonVariants({
+-                                size: "lg",
+-                                className: "group w-full sm:w-auto sm:min-w-56",
+-                              })}
++                      {/* One integrated measurement strip instead of nested mini-cards */}
++                      <dl className="mt-5 grid grid-cols-3 divide-x divide-border/80 rounded-2xl border border-border/80 bg-card/85 py-3.5 shadow-[0_1px_2px_rgb(23_54_93_/_0.04)]">
++                        {[
++                          {
++                            icon: Repeat,
++                            label: "Repetitions",
++                            value: String(prescription.targetReps),
++                          },
++                          { icon: Target, label: "Target", value: `${prescription.targetRom}°` },
++                          {
++                            icon: Camera,
++                            label: "Camera",
++                            value: prescription.exercise === "elbow_flexion" ? "Side-on" : "Facing",
++                          },
++                        ].map((item) => (
++                          <div key={item.label} className="min-w-0 px-3 sm:px-4">
++                            <dt className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground sm:text-[0.8125rem]">
++                              <item.icon className="size-4 shrink-0 text-role" aria-hidden="true" />
++                              {item.label}
++                            </dt>
++                            <dd
++                              className={cn(
++                                "mt-1 text-xl font-bold leading-tight text-heading sm:text-2xl",
++                                item.label !== "Camera" && "tabular",
++                              )}
+                             >
+-                              <Play
+-                                fill="currentColor"
+-                                className="size-4 transition-transform duration-200 group-hover:scale-110"
+-                              />
+-                              Start exercise
+-                            </Link>
+-                            <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+-                              <Hand className="size-4 shrink-0 text-warning" aria-hidden="true" />
+-                              Stop at any time if you feel pain.
+-                            </p>
++                              {item.value}
++                            </dd>
+                           </div>
+-                        </div>
++                        ))}
++                      </dl>
+ 
+-                        <div className="grid place-items-center border-t border-border/70 bg-card/65 p-5 md:border-l md:border-t-0">
+-                          <PoseDiagram
+-                            exercise={prescription.exercise}
+-                            target={prescription.targetRom}
+-                            background={false}
+-                            className="max-w-[11rem] sm:max-w-[14rem]"
++                      {prescription.notes ? (
++                        <figure className="mt-4 flex gap-3 rounded-2xl bg-card/70 px-4 py-3 ring-1 ring-inset ring-border/70">
++                          <MessageSquareQuote
++                            className="mt-0.5 size-5 shrink-0 text-role"
++                            aria-hidden="true"
+                           />
+-                        </div>
++                          <div className="min-w-0">
++                            <figcaption className="text-xs font-semibold text-muted-foreground">
++                              From your physiotherapist
++                            </figcaption>
++                            <blockquote className="mt-0.5 text-[0.98rem] leading-6 text-foreground">
++                              {prescription.notes}
++                            </blockquote>
++                          </div>
++                        </figure>
++                      ) : null}
++
++                      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
++                        <Link
++                          to="/patient/setup"
++                          className={buttonVariants({
++                            size: "lg",
++                            className: "group w-full sm:w-auto sm:min-w-56",
++                          })}
++                        >
++                          <Play fill="currentColor" className="size-4" />
++                          Start exercise
++                          <ArrowRight className="arrow-nudge size-4" aria-hidden="true" />
++                        </Link>
++                        <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
++                          <Hand className="size-4 shrink-0 text-warning" aria-hidden="true" />
++                          Stop at any time if you feel pain.
++                        </p>
+                       </div>
+-                    </section>
+-                  </Card>
+-                )}
++                    </div>
+ 
+-                {/* Calm home rehabilitation welcome banner */}
+-                <Card className="hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-role-soft via-card to-surface-soft md:flex lg:col-span-4">
+-                  <div className="p-5 sm:p-6">
+-                    <p className="text-xs font-semibold uppercase tracking-wide text-role">
+-                      Home physiotherapy
+-                    </p>
+-                    <h2 className="mt-1.5 text-lg font-bold tracking-tight text-heading">
+-                      Move at a comfortable pace
+-                    </h2>
+-                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+-                      Your physiotherapist reviews every saved session and guides your plan step by
+-                      step.
+-                    </p>
+-                  </div>
+-                  <div className="px-4 pb-4">
+-                    <div className="overflow-hidden rounded-2xl border border-border bg-card">
+-                      <img
+-                        src={IMAGES.patientHome.src}
+-                        alt={IMAGES.patientHome.alt}
+-                        width={IMAGES.patientHome.width}
+-                        height={IMAGES.patientHome.height}
+-                        loading="lazy"
+-                        className="aspect-[16/10] w-full object-cover object-center"
++                    {/* Exercise-specific diagram on a framed surface */}
++                    <div className="relative hidden border-l border-border/70 bg-card/55 p-5 md:grid md:place-items-center">
++                      <div
++                        className="absolute inset-0 opacity-60"
++                        style={{
++                          backgroundImage:
++                            "radial-gradient(var(--color-border) 1px, transparent 1px)",
++                          backgroundSize: "16px 16px",
++                        }}
++                        aria-hidden="true"
+                       />
++                      <div className="relative w-full rounded-2xl border border-border/80 bg-card p-3 shadow-[var(--shadow-card)]">
++                        <PoseDiagram
++                          exercise={prescription.exercise}
++                          target={prescription.targetRom}
++                          background={false}
++                          className="mx-auto max-w-[13rem]"
++                        />
++                        <p className="mt-1 text-center text-xs font-medium text-muted-foreground">
++                          {prescription.exercise === "elbow_flexion"
++                            ? "Bend the elbow, upper arm still"
++                            : "Lift the straight arm out to the side"}
++                        </p>
++                      </div>
+                     </div>
+-                  </div>
++                  </section>
+                 </Card>
+-              </div>
++              )}
+ 
+-              {/* Three progress overview metric cards */}
+-              <section aria-labelledby="progress-overview">
+-                <div className="mb-4 flex items-end justify-between gap-3">
+-                  <h2
+-                    id="progress-overview"
+-                    className="text-[1.375rem] font-semibold tracking-tight text-heading"
+-                  >
+-                    Progress overview
+-                  </h2>
+-                  <Link
+-                    to="/patient/progress"
+-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-[0.95rem] font-semibold text-role transition-colors hover:bg-role-soft"
+-                  >
+-                    See full progress
+-                    <ArrowRight className="size-4" aria-hidden="true" />
+-                  </Link>
+-                </div>
+-                <div className="grid gap-5 sm:grid-cols-3">
+-                  <MetricCard
+-                    label="Sessions completed"
+-                    value={sessions.length}
+-                    detail={
+-                      sessions.length
+-                        ? `Last session on ${formatDate(sessions[0]!.date, { day: "numeric", month: "long" })}`
+-                        : "Your first session will appear here."
+-                    }
+-                    icon={<CalendarCheck2 />}
+-                  />
+-                  <MetricCard
+-                    label="Latest measured movement range"
+-                    value={latest ? `${latest.meanRom}°` : "—"}
+-                    detail={
+-                      latest
+-                        ? prescription
+-                          ? `Prescribed target is ${prescription.targetRom}°`
+-                          : "Measured movement"
+-                        : "Measured after your first session."
+-                    }
+-                    icon={<TrendingUp />}
+-                  />
+-                  <MetricCard
+-                    label="Exercise consistency"
+-                    value={`${recentDays} ${recentDays === 1 ? "day" : "days"}`}
+-                    detail="Active days in the last 2 weeks. Rest days are part of recovery."
+-                    icon={<Repeat />}
++              {/* B. Supporting image-led welcome card (desktop / tablet) */}
++              <Card
++                variant="feature"
++                className="hidden overflow-hidden p-3 md:col-span-6 md:flex md:flex-row md:items-center xl:col-span-4 xl:flex-col xl:items-stretch xl:self-stretch"
++              >
++                <div className="overflow-hidden rounded-[1rem] bg-role-soft md:w-1/2 md:shrink-0 xl:w-auto xl:flex-1">
++                  <img
++                    src={IMAGES.patientWelcome.src}
++                    alt={IMAGES.patientWelcome.alt}
++                    width={IMAGES.patientWelcome.width}
++                    height={IMAGES.patientWelcome.height}
++                    decoding="async"
++                    className="aspect-[4/3] w-full object-cover xl:aspect-auto xl:h-full xl:min-h-64"
+                   />
+                 </div>
+-              </section>
++                <div className="px-3 pb-3 pt-4 md:px-6 md:py-4 xl:px-3 xl:pb-3 xl:pt-4">
++                  <h2 className="text-xl font-bold tracking-tight text-heading">
++                    Your recovery, at your pace.
++                  </h2>
++                  <p className="mt-1.5 text-[0.95rem] leading-6 text-muted-foreground">
++                    Follow your physiotherapist’s guidance, one step at a time.
++                  </p>
++                </div>
++              </Card>
++
++              {/* C. Progress overview */}
++              <div className="mt-2 flex items-end justify-between gap-3 md:col-span-6 xl:col-span-12">
++                <h2
++                  id="progress-overview"
++                  className="text-[1.375rem] font-semibold tracking-tight text-heading"
++                >
++                  Your progress
++                </h2>
++                <Link
++                  to="/patient/progress"
++                  className="group inline-flex min-h-12 items-center gap-1.5 rounded-xl px-3 text-[0.95rem] font-semibold text-role transition-colors hover:bg-role-soft"
++                >
++                  See full progress
++                  <ArrowRight className="arrow-nudge size-4" aria-hidden="true" />
++                </Link>
++              </div>
+ 
+-              {/* Progress chart + Approved physiotherapist message */}
+-              <div className="grid gap-6 lg:grid-cols-12">
+-                <Card className="p-5 sm:p-6 lg:col-span-7">
+-                  <section aria-labelledby="home-chart-title">
+-                    <div className="flex flex-wrap items-start justify-between gap-3">
++              <MetricCard
++                variant="visual"
++                className="self-stretch md:col-span-2 xl:col-span-4"
++                label="Sessions completed"
++                value={sessions.length}
++                icon={<CalendarCheck2 />}
++                detail={
++                  latest
++                    ? `Last session on ${formatDate(latest.date, { weekday: "short", day: "numeric", month: "long" })}`
++                    : "Your first session will appear here."
++                }
++                visual={
++                  sessions.length ? (
++                    <div>
++                      <p className="mb-2 text-xs font-semibold text-muted-foreground">
++                        Last 7 days
++                      </p>
++                      <MiniBars data={last7} label="Sessions in the last 7 days" />
++                    </div>
++                  ) : null
++                }
++              />
++              <MetricCard
++                variant="visual"
++                className="self-stretch md:col-span-2 xl:col-span-4"
++                label="Latest movement range"
++                value={latest ? `${latest.meanRom}°` : "—"}
++                icon={<Activity />}
++                detail={
++                  latest
++                    ? target
++                      ? `Average in your latest session. Prescribed target: ${target}°.`
++                      : "Average measured range in your latest session."
++                    : "Measured after your first session."
++                }
++                visual={
++                  latest ? (
++                    <div>
++                      <p className="mb-1 flex items-center justify-between text-xs font-semibold text-muted-foreground">
++                        <span>Recorded sessions</span>
++                        {target ? (
++                          <span className="flex items-center gap-1.5 font-medium">
++                            <span
++                              className="h-0 w-3 border-t-[1.5px] border-dashed border-navy/60"
++                              aria-hidden="true"
++                            />
++                            Prescribed target
++                          </span>
++                        ) : null}
++                      </p>
++                      <Sparkline
++                        values={chronological.slice(-10).map((s) => s.meanRom)}
++                        target={target}
++                        label="Measured range across recent sessions"
++                      />
++                    </div>
++                  ) : null
++                }
++              />
++              <MetricCard
++                variant="visual"
++                className="self-stretch md:col-span-2 xl:col-span-4"
++                label="Exercise consistency"
++                value={`${activeDays} of 14`}
++                icon={<CalendarRange />}
++                detail="Days with a session in the last two weeks. Rest days are part of recovery."
++                visual={<ActivityStrip data={last14} label="Exercise days in the last 14 days" />}
++              />
++
++              {/* D. Movement progress chart */}
++              <Card className="p-5 sm:p-6 md:col-span-6 xl:col-span-8">
++                <section aria-labelledby="home-chart-title">
++                  <div className="flex flex-wrap items-start justify-between gap-4">
++                    <div className="flex items-start gap-3.5">
++                      <span className="icon-tile" aria-hidden="true">
++                        <LineChartIcon />
++                      </span>
+                       <div>
+                         <h2
+                           id="home-chart-title"
+-                          className="flex items-center gap-2 text-lg font-semibold text-heading"
++                          className="text-lg font-semibold text-heading sm:text-xl"
+                         >
+-                          <LineChartIcon className="size-5 text-role" aria-hidden="true" />
+-                          Measured movement range
++                          Your movement progress
+                         </h2>
+-                        <p className="mt-1 text-sm text-muted-foreground">
+-                          Average degrees per session against your prescribed target.
+-                        </p>
+-                      </div>
+-                      {sessions.length > 4 ? (
+-                        <div
+-                          className="inline-flex rounded-xl border border-border bg-surface-soft p-1"
+-                          role="group"
+-                          aria-label="Chart date range"
+-                        >
+-                          {(
+-                            [
+-                              { id: "recent", label: "Last 4" },
+-                              { id: "all", label: "All sessions" },
+-                            ] as const
+-                          ).map((option) => (
+-                            <button
+-                              key={option.id}
+-                              type="button"
+-                              onClick={() => setChartWindow(option.id)}
+-                              className={cn(
+-                                "min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors",
+-                                chartWindow === option.id
+-                                  ? "bg-card text-role shadow-xs"
+-                                  : "text-muted-foreground hover:text-heading",
+-                              )}
+-                            >
+-                              {option.label}
+-                            </button>
+-                          ))}
++                        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
++                          {latest ? (
++                            <span>
++                              Latest{" "}
++                              <span className="tabular font-semibold text-heading">
++                                {latest.meanRom}°
++                              </span>
++                            </span>
++                          ) : null}
++                          {target ? (
++                            <span>
++                              Prescribed target{" "}
++                              <span className="tabular font-semibold text-heading">{target}°</span>
++                            </span>
++                          ) : (
++                            <span>No prescribed target yet</span>
++                          )}
+                         </div>
+-                      ) : null}
++                      </div>
+                     </div>
+-                    {chartPoints.length ? (
+-                      <>
+-                        <div className="mt-5 h-60" aria-hidden="true">
+-                          <ResponsiveContainer width="100%" height="100%">
+-                            <LineChart
+-                              data={chartPoints}
+-                              margin={{ top: 10, right: 14, left: -10, bottom: 0 }}
+-                            >
+-                              <CartesianGrid
+-                                stroke="var(--color-border)"
+-                                strokeDasharray="3 5"
+-                                vertical={false}
+-                              />
+-                              <XAxis
+-                                dataKey="date"
+-                                tick={{ fill: "var(--color-muted-foreground)", fontSize: 12 }}
+-                                tickLine={false}
+-                                axisLine={{ stroke: "var(--color-border)" }}
+-                              />
+-                              <YAxis
+-                                domain={[0, 180]}
+-                                ticks={[0, 45, 90, 135, 180]}
+-                                unit="°"
+-                                tick={{ fill: "var(--color-muted-foreground)", fontSize: 12 }}
+-                                tickLine={false}
+-                                axisLine={false}
+-                              />
+-                              <Tooltip
+-                                contentStyle={{
+-                                  background: "var(--color-card)",
+-                                  border: "1px solid var(--color-border)",
+-                                  borderRadius: 12,
+-                                  fontSize: 13,
+-                                  boxShadow: "var(--shadow-card)",
+-                                }}
+-                                formatter={(value) => [`${value}°`, "Measured range"]}
+-                              />
++                    {sessions.length > 4 ? (
++                      <div className="segmented" role="group" aria-label="Sessions shown in chart">
++                        {(
++                          [
++                            { id: "recent", label: "Last 4" },
++                            { id: "all", label: "All sessions" },
++                          ] as const
++                        ).map((option) => (
++                          <button
++                            key={option.id}
++                            type="button"
++                            aria-pressed={chartWindow === option.id}
++                            onClick={() => setChartWindow(option.id)}
++                            className={cn(
++                              "min-h-10 rounded-[0.65rem] px-3.5 text-sm font-semibold transition-colors duration-200",
++                              chartWindow === option.id
++                                ? "bg-card text-role shadow-[0_1px_3px_rgb(23_54_93_/_0.12)]"
++                                : "text-muted-foreground hover:text-heading",
++                            )}
++                          >
++                            {option.label}
++                          </button>
++                        ))}
++                      </div>
++                    ) : null}
++                  </div>
++
++                  {chartPoints.length ? (
++                    <>
++                      <div className="mt-5 h-64" aria-hidden="true">
++                        <ResponsiveContainer width="100%" height="100%">
++                          <ComposedChart
++                            data={chartPoints}
++                            margin={{ top: 12, right: 16, left: -8, bottom: 0 }}
++                          >
++                            <defs>
++                              <linearGradient id="romArea" x1="0" y1="0" x2="0" y2="1">
++                                <stop
++                                  offset="0%"
++                                  stopColor="var(--color-role)"
++                                  stopOpacity={0.24}
++                                />
++                                <stop
++                                  offset="100%"
++                                  stopColor="var(--color-role)"
++                                  stopOpacity={0.02}
++                                />
++                              </linearGradient>
++                            </defs>
++                            <CartesianGrid stroke="var(--color-border)" vertical={false} />
++                            <XAxis
++                              dataKey="date"
++                              tick={{ fill: "var(--color-muted-foreground)", fontSize: 12 }}
++                              tickLine={false}
++                              axisLine={{ stroke: "var(--color-border)" }}
++                              tickMargin={8}
++                            />
++                            <YAxis
++                              domain={[0, 180]}
++                              ticks={[0, 45, 90, 135, 180]}
++                              unit="°"
++                              width={48}
++                              tick={{ fill: "var(--color-muted-foreground)", fontSize: 12 }}
++                              tickLine={false}
++                              axisLine={false}
++                            />
++                            <Tooltip
++                              content={<ChartTooltip />}
++                              cursor={{
++                                stroke: "var(--color-role)",
++                                strokeOpacity: 0.25,
++                                strokeWidth: 24,
++                              }}
++                            />
++                            {target ? (
+                               <ReferenceLine
+-                                y={targetRom}
++                                y={target}
+                                 stroke="var(--navy)"
+                                 strokeDasharray="6 5"
+                                 strokeWidth={1.5}
++                                ifOverflow="extendDomain"
+                                 label={{
+-                                  value: `Target ${targetRom}°`,
+-                                  position: "insideTopRight",
++                                  value: `Target ${target}°`,
++                                  position: "insideTopLeft",
+                                   fill: "var(--navy)",
+                                   fontSize: 12,
++                                  fontWeight: 600,
+                                 }}
+                               />
+-                              <Line
+-                                type="monotone"
+-                                dataKey="rom"
+-                                name="Measured range (°)"
+-                                stroke="var(--color-role)"
+-                                strokeWidth={3}
+-                                dot={{ r: 4, fill: "var(--color-card)", strokeWidth: 2.5 }}
+-                                activeDot={{ r: 6 }}
+-                              />
+-                            </LineChart>
+-                          </ResponsiveContainer>
+-                        </div>
+-                        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+-                          <span className="font-semibold text-heading">Summary: </span>
+-                          {rangeSummary(filteredSessions, targetRom, "patient")}
++                            ) : null}
++                            <Area
++                              type="monotone"
++                              dataKey="rom"
++                              stroke="none"
++                              fill="url(#romArea)"
++                              isAnimationActive={false}
++                            />
++                            <Line
++                              type="monotone"
++                              dataKey="rom"
++                              name="Measured range"
++                              stroke="var(--color-role)"
++                              strokeWidth={3}
++                              dot={{
++                                r: 4,
++                                fill: "var(--color-card)",
++                                stroke: "var(--color-role)",
++                                strokeWidth: 2.5,
++                              }}
++                              activeDot={{
++                                r: 7,
++                                fill: "var(--color-role)",
++                                stroke: "var(--color-card)",
++                                strokeWidth: 3,
++                              }}
++                              isAnimationActive={false}
++                            />
++                          </ComposedChart>
++                        </ResponsiveContainer>
++                      </div>
++                      <div
++                        className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-medium text-muted-foreground"
++                        aria-hidden="true"
++                      >
++                        <span className="flex items-center gap-1.5">
++                          <span className="h-[3px] w-4 rounded-full bg-role" />
++                          Measured range per session
++                        </span>
++                        {target ? (
++                          <span className="flex items-center gap-1.5">
++                            <span className="w-4 border-t-[1.5px] border-dashed border-navy" />
++                            Prescribed target
++                          </span>
++                        ) : null}
++                      </div>
++                      {chartPoints.length === 1 ? (
++                        <p className="mt-3 rounded-xl bg-surface-soft px-4 py-3 text-sm text-muted-foreground ring-1 ring-inset ring-border/70">
++                          One session recorded so far. Your trend line will appear after your next
++                          saved session.
+                         </p>
+-                      </>
+-                    ) : (
+-                      <p className="mt-6 rounded-xl bg-surface-soft p-5 text-sm leading-6 text-muted-foreground">
+-                        Complete and save your first session to see your measured range over time.
++                      ) : null}
++                      <p className="mt-3 text-sm leading-6 text-muted-foreground">
++                        <span className="font-semibold text-heading">Summary: </span>
++                        {rangeSummary(windowed, target, "patient")}
+                       </p>
+-                    )}
+-                  </section>
+-                </Card>
++                    </>
++                  ) : (
++                    <div className="mt-5 flex flex-col items-center rounded-2xl bg-surface-soft px-6 py-10 text-center ring-1 ring-inset ring-border/70">
++                      <span className="icon-tile" aria-hidden="true">
++                        <LineChartIcon />
++                      </span>
++                      <p className="mt-3 font-semibold text-heading">No movement recorded yet</p>
++                      <p className="mt-1 max-w-sm text-sm leading-6 text-muted-foreground">
++                        Complete and save your first session to see your measured range here.
++                      </p>
++                    </div>
++                  )}
++                </section>
++              </Card>
+ 
+-                <Card className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-5">
+-                  <section aria-labelledby="latest-message" className="flex h-full flex-col">
+-                    <div className="flex flex-wrap items-center justify-between gap-3">
+-                      <h2
+-                        id="latest-message"
+-                        className="flex items-center gap-2 text-lg font-semibold text-heading"
+-                      >
+-                        <MessageSquareText className="size-5 text-role" aria-hidden="true" />
+-                        Physiotherapist messages
+-                      </h2>
+-                      {message && !message.read ? (
+-                        <StatusBadge
+-                          tone="brand"
+-                          label="New message"
+-                          icon={<Mail className="size-3.5" aria-hidden="true" />}
++              {/* E. Care team: approved guidance only (getPatientMessages returns approved messages) */}
++              <Card className="p-5 sm:p-6 md:col-span-6 xl:col-span-4">
++                <section aria-labelledby="care-team-title">
++                  <div className="flex items-center justify-between gap-3">
++                    <h2
++                      id="care-team-title"
++                      className="flex items-center gap-2.5 text-lg font-semibold text-heading"
++                    >
++                      <span className="icon-tile" aria-hidden="true">
++                        <MessageSquareText />
++                      </span>
++                      Your care team
++                    </h2>
++                    {unread ? <StatusBadge tone="brand" label={`${unread} new`} /> : null}
++                  </div>
++                  {message ? (
++                    <>
++                      <div className="mt-5 flex items-center gap-3">
++                        <Avatar
++                          name={message.physioName}
++                          className="size-11 bg-navy text-white dark:text-background"
+                         />
+-                      ) : null}
+-                    </div>
+-                    {message ? (
+-                      <>
+-                        <div className="mt-5 flex items-start gap-3.5 rounded-2xl border border-border/80 bg-surface-soft p-4">
+-                          <Avatar name={message.physioName} />
+-                          <div className="min-w-0">
+-                            <p className="font-semibold text-heading">{message.physioName}</p>
+-                            <p className="text-sm text-muted-foreground">
+-                              {formatDate(message.createdAt, {
+-                                day: "numeric",
+-                                month: "long",
+-                                year: "numeric",
+-                              })}
+-                            </p>
+-                            <p className="mt-3 line-clamp-4 text-[0.98rem] leading-7 text-foreground">
+-                              {message.message}
+-                            </p>
+-                          </div>
++                        <div className="min-w-0">
++                          <p className="truncate font-semibold text-heading">
++                            {message.physioName}
++                          </p>
++                          <p className="text-sm text-muted-foreground">Physiotherapist</p>
+                         </div>
+-                        <div className="mt-5 flex items-center justify-between gap-3 pt-2">
+-                          <span className="text-xs font-medium text-muted-foreground">
+-                            Approved by your physiotherapist
+-                          </span>
+-                          <Link
+-                            to="/patient/messages"
+-                            className={buttonVariants({ variant: "secondary", size: "sm" })}
+-                          >
+-                            Read message
+-                            <ArrowRight className="size-4" />
+-                          </Link>
++                      </div>
++                      <div
++                        className={cn(
++                          "relative mt-4 rounded-2xl rounded-tl-md p-4",
++                          message.read
++                            ? "bg-surface-soft ring-1 ring-inset ring-border/70"
++                            : "bg-role-soft ring-1 ring-inset ring-role/20",
++                        )}
++                      >
++                        <div className="flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
++                          <time dateTime={message.createdAt}>
++                            {formatDate(message.createdAt, {
++                              day: "numeric",
++                              month: "long",
++                              year: "numeric",
++                            })}
++                          </time>
++                          {!message.read ? (
++                            <span className="flex items-center gap-1.5 font-semibold text-role">
++                              <span className="size-2 rounded-full bg-role" aria-hidden="true" />
++                              Unread
++                            </span>
++                          ) : (
++                            <span>Read</span>
++                          )}
+                         </div>
+-                      </>
+-                    ) : (
+-                      <p className="mt-5 rounded-xl bg-surface-soft p-5 text-[0.95rem] leading-7 text-muted-foreground">
+-                        No messages yet. After your physiotherapist reviews a session, their
+-                        approved guidance will appear here.
++                        <p className="mt-2 line-clamp-4 text-[0.98rem] leading-7 text-foreground">
++                          {message.message}
++                        </p>
++                      </div>
++                      <Link
++                        to="/patient/messages"
++                        className={buttonVariants({
++                          variant: "secondary",
++                          className: "group mt-4 w-full",
++                        })}
++                      >
++                        View message
++                        <ArrowRight className="arrow-nudge size-4" aria-hidden="true" />
++                      </Link>
++                    </>
++                  ) : (
++                    <div className="mt-5 rounded-2xl bg-surface-soft p-5 text-center ring-1 ring-inset ring-border/70">
++                      <p className="font-semibold text-heading">No messages yet</p>
++                      <p className="mt-1 text-sm leading-6 text-muted-foreground">
++                        When your physiotherapist approves guidance for you, it will appear here.
+                       </p>
+-                    )}
+-                  </section>
+-                </Card>
+-              </div>
++                    </div>
++                  )}
++                </section>
++              </Card>
+             </div>
+           );
+         }}
+diff --git a/src/styles.css b/src/styles.css
+index 5861f2e..46973f4 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -59,8 +59,10 @@
+     "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+   --font-display:
+     "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+-  --shadow-card: 0 2px 6px rgb(23 54 93 / 0.04), 0 8px 24px rgb(23 54 93 / 0.05);
+-  --shadow-raised: 0 6px 16px rgb(37 99 184 / 0.08), 0 14px 30px rgb(23 54 93 / 0.1);
++  --color-border-hover: var(--border-hover);
++  --color-surface-feature: var(--surface-feature);
++  --shadow-card: 0 3px 10px rgb(23 54 93 / 0.05), 0 10px 24px rgb(23 54 93 / 0.04);
++  --shadow-raised: 0 8px 20px rgb(37 99 184 / 0.1), 0 16px 32px rgb(23 54 93 / 0.08);
+   --shadow-primary: 0 4px 12px rgb(37 99 184 / 0.22);
+ }
+ 
+@@ -74,7 +76,7 @@
+   --soft-blue: #eaf3fc;
+   --light-blue: #dcebfa;
+ 
+-  --background: #f4f7fb;
++  --background: #f0f5fb;
+   --foreground: #1e293b;
+   --card: #ffffff;
+   --card-foreground: #1e293b;
+@@ -91,11 +93,15 @@
+   --accent-foreground: var(--navy);
+   --destructive: #b91c1c;
+   --destructive-foreground: #ffffff;
+-  --border: #d8e3f0;
++  --border: #d5e1ee;
++  /* Hover boundary for genuinely interactive cards */
++  --border-hover: #8bb6e3;
+   /* Form-control boundaries need >= 3:1 against white */
+   --input: #8596ad;
+   --ring: #2563b8;
+-  --surface-soft: #f8fbfe;
++  --surface-soft: #f7fafe;
++  /* Pale-blue surface for supporting feature cards */
++  --surface-feature: #e8f1fb;
+ 
+   /* Role accent (patient portal) */
+   --role: #2563b8;
+@@ -147,6 +153,8 @@
+   --input: #6f86a6;
+   --ring: #7fb2ef;
+   --surface-soft: #132238;
++  --surface-feature: #172b47;
++  --border-hover: #4f7fbd;
+   --navy: #cfe1f7;
+   --role: #7fb2ef;
+   --role-strong: #a8cbf5;
+@@ -179,6 +187,8 @@
+   --card: #ffffff;
+   --muted-foreground: #273449;
+   --border: #4a5a70;
++  --border-hover: #0b1f3a;
++  --surface-feature: #ffffff;
+   --input: #273449;
+   --role: #17365d;
+   --role-strong: #0b1f3a;
+@@ -263,7 +273,7 @@ html.text-large {
+ 
+ @utility card-surface {
+   border: 1px solid var(--color-border);
+-  border-radius: 1.125rem;
++  border-radius: 1.25rem;
+   background: var(--color-card);
+   color: var(--color-card-foreground);
+   box-shadow: var(--shadow-card);
+@@ -271,23 +281,29 @@ html.text-large {
+ 
+ @utility card-clinical {
+   border: 1px solid var(--color-border);
+-  border-radius: 1rem;
++  border-radius: 1.125rem;
+   background: var(--color-card);
+   color: var(--color-card-foreground);
+-  box-shadow:
+-    0 1px 3px rgb(23 54 93 / 0.04),
+-    0 4px 12px rgb(23 54 93 / 0.03);
++  box-shadow: var(--shadow-card);
+ }
+ 
+-@utility card-primary-action {
+-  border: 1px solid color-mix(in oklab, var(--color-role) 24%, var(--color-border));
++/* Pale-blue feature surface: restrained gradient for supporting feature cards */
++@utility card-feature {
++  border: 1px solid color-mix(in oklab, var(--color-role) 14%, var(--color-border));
+   border-radius: 1.25rem;
+-  background: linear-gradient(
+-    135deg,
+-    var(--color-card) 0%,
+-    var(--color-role-soft) 55%,
+-    var(--color-accent) 100%
+-  );
++  background:
++    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--color-accent) 70%, transparent) 0%, transparent 60%),
++    linear-gradient(180deg, var(--color-surface-feature) 0%, var(--color-card) 100%);
++  color: var(--color-card-foreground);
++  box-shadow: var(--shadow-card);
++}
++
++@utility card-primary-action {
++  border: 1px solid color-mix(in oklab, var(--color-role) 22%, var(--color-border));
++  border-radius: 1.375rem;
++  background:
++    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--color-accent) 85%, transparent) 0%, transparent 55%),
++    linear-gradient(135deg, var(--color-card) 0%, var(--color-role-soft) 70%, var(--color-surface-feature) 100%);
+   color: var(--color-card-foreground);
+   box-shadow: var(--shadow-card);
+ }
+@@ -295,7 +311,7 @@ html.text-large {
+ .interactive-card {
+   background: var(--color-card);
+   border: 1px solid var(--color-border);
+-  border-radius: 1.125rem;
++  border-radius: 1.25rem;
+   box-shadow: var(--shadow-card);
+   transition:
+     transform 220ms ease,
+@@ -307,7 +323,7 @@ html.text-large {
+ @media (hover: hover) and (pointer: fine) {
+   .interactive-card:hover {
+     transform: translateY(-4px);
+-    border-color: #8bb6e3;
++    border-color: var(--color-border-hover);
+     box-shadow: var(--shadow-raised);
+   }
+ }
+@@ -326,7 +342,7 @@ html.text-large {
+   @media (hover: hover) and (pointer: fine) {
+     &:hover {
+       transform: translateY(-4px);
+-      border-color: #8bb6e3;
++      border-color: var(--color-border-hover);
+       box-shadow: var(--shadow-raised);
+     }
+   }
+@@ -337,7 +353,85 @@ html.text-large {
+ }
+ 
+ .image-card-media {
+-  transition: transform 220ms ease;
++  transition: transform 240ms ease;
++}
++
++@layer components {
++/* -------------------------------------------------------------------------
++ * Dashboard bento grid
++ * 1 column on phones, 6 on tablets/laptops (beside the sidebar), 12 from 1280px.
++ * Content-based heights; 16px gaps on mobile, 20–24px on larger screens.
++ * ---------------------------------------------------------------------- */
++.bento {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  gap: 1rem;
++  align-items: start;
++}
++@media (min-width: 768px) {
++  .bento {
++    grid-template-columns: repeat(6, minmax(0, 1fr));
++    gap: 1.25rem;
++  }
++}
++@media (min-width: 1280px) {
++  .bento {
++    grid-template-columns: repeat(12, minmax(0, 1fr));
++    gap: 1.5rem;
++  }
++}
++.bento > * {
++  min-width: 0;
++}
++
++/* Soft-blue icon container; deepens slightly inside an interactive card */
++.icon-tile {
++  display: grid;
++  place-items: center;
++  flex-shrink: 0;
++  width: 2.75rem;
++  height: 2.75rem;
++  border-radius: 0.875rem;
++  background: var(--color-role-soft);
++  color: var(--color-role);
++  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-role) 10%, transparent);
++  transition:
++    background-color 220ms ease,
++    color 220ms ease;
++}
++.icon-tile svg {
++  width: 1.25rem;
++  height: 1.25rem;
++}
++.arrow-nudge {
++  transition: transform 200ms ease;
++}
++@media (hover: hover) and (pointer: fine) {
++  .group:hover .icon-tile {
++    background: var(--color-accent);
++  }
++  .group:hover .arrow-nudge {
++    transform: translateX(3px);
++  }
++}
++
++/* Light-blue hover surface for clinical rows and list items */
++.row-hover {
++  transition: background-color 180ms ease;
++}
++.row-hover:hover {
++  background: color-mix(in oklab, var(--color-role-soft) 70%, transparent);
++}
++
++/* Segmented control used for chart filters */
++.segmented {
++  display: inline-flex;
++  gap: 0.25rem;
++  padding: 0.25rem;
++  border-radius: 0.875rem;
++  border: 1px solid var(--color-border);
++  background: var(--color-surface-soft);
++}
+ }
+ 
+ @media (hover: hover) and (pointer: fine) {
+@@ -421,6 +515,7 @@ html.text-large {
+ }
+ 
+ .reduce-motion .interactive-card:hover,
++.reduce-motion .group:hover .arrow-nudge,
+ .reduce-motion .group:hover .image-card-media {
+   transform: none !important;
+ }
+@@ -435,6 +530,7 @@ html.text-large {
+     transition-duration: 0.01ms !important;
+   }
+   .interactive-card:hover,
++  .group:hover .arrow-nudge,
+   .group:hover .image-card-media {
+     transform: none !important;
+   }

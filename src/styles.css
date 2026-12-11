@@ -59,8 +59,10 @@
     "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display:
     "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --shadow-card: 0 2px 6px rgb(23 54 93 / 0.04), 0 8px 24px rgb(23 54 93 / 0.05);
-  --shadow-raised: 0 6px 16px rgb(37 99 184 / 0.08), 0 14px 30px rgb(23 54 93 / 0.1);
+  --color-border-hover: var(--border-hover);
+  --color-surface-feature: var(--surface-feature);
+  --shadow-card: 0 3px 10px rgb(23 54 93 / 0.05), 0 10px 24px rgb(23 54 93 / 0.04);
+  --shadow-raised: 0 8px 20px rgb(37 99 184 / 0.1), 0 16px 32px rgb(23 54 93 / 0.08);
   --shadow-primary: 0 4px 12px rgb(37 99 184 / 0.22);
 }
 
@@ -74,7 +76,7 @@
   --soft-blue: #eaf3fc;
   --light-blue: #dcebfa;
 
-  --background: #f4f7fb;
+  --background: #f0f5fb;
   --foreground: #1e293b;
   --card: #ffffff;
   --card-foreground: #1e293b;
@@ -91,11 +93,15 @@
   --accent-foreground: var(--navy);
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
-  --border: #d8e3f0;
+  --border: #d5e1ee;
+  /* Hover boundary for genuinely interactive cards */
+  --border-hover: #8bb6e3;
   /* Form-control boundaries need >= 3:1 against white */
   --input: #8596ad;
   --ring: #2563b8;
-  --surface-soft: #f8fbfe;
+  --surface-soft: #f7fafe;
+  /* Pale-blue surface for supporting feature cards */
+  --surface-feature: #e8f1fb;
 
   /* Role accent (patient portal) */
   --role: #2563b8;
@@ -147,6 +153,8 @@
   --input: #6f86a6;
   --ring: #7fb2ef;
   --surface-soft: #132238;
+  --surface-feature: #172b47;
+  --border-hover: #4f7fbd;
   --navy: #cfe1f7;
   --role: #7fb2ef;
   --role-strong: #a8cbf5;
@@ -179,6 +187,8 @@
   --card: #ffffff;
   --muted-foreground: #273449;
   --border: #4a5a70;
+  --border-hover: #0b1f3a;
+  --surface-feature: #ffffff;
   --input: #273449;
   --role: #17365d;
   --role-strong: #0b1f3a;
@@ -263,7 +273,7 @@ html.text-large {
 
 @utility card-surface {
   border: 1px solid var(--color-border);
-  border-radius: 1.125rem;
+  border-radius: 1.25rem;
   background: var(--color-card);
   color: var(--color-card-foreground);
   box-shadow: var(--shadow-card);
@@ -271,23 +281,29 @@ html.text-large {
 
 @utility card-clinical {
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: 1.125rem;
   background: var(--color-card);
   color: var(--color-card-foreground);
-  box-shadow:
-    0 1px 3px rgb(23 54 93 / 0.04),
-    0 4px 12px rgb(23 54 93 / 0.03);
+  box-shadow: var(--shadow-card);
+}
+
+/* Pale-blue feature surface: restrained gradient for supporting feature cards */
+@utility card-feature {
+  border: 1px solid color-mix(in oklab, var(--color-role) 14%, var(--color-border));
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--color-accent) 70%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, var(--color-surface-feature) 0%, var(--color-card) 100%);
+  color: var(--color-card-foreground);
+  box-shadow: var(--shadow-card);
 }
 
 @utility card-primary-action {
-  border: 1px solid color-mix(in oklab, var(--color-role) 24%, var(--color-border));
-  border-radius: 1.25rem;
-  background: linear-gradient(
-    135deg,
-    var(--color-card) 0%,
-    var(--color-role-soft) 55%,
-    var(--color-accent) 100%
-  );
+  border: 1px solid color-mix(in oklab, var(--color-role) 22%, var(--color-border));
+  border-radius: 1.375rem;
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--color-accent) 85%, transparent) 0%, transparent 55%),
+    linear-gradient(135deg, var(--color-card) 0%, var(--color-role-soft) 70%, var(--color-surface-feature) 100%);
   color: var(--color-card-foreground);
   box-shadow: var(--shadow-card);
 }
@@ -295,7 +311,7 @@ html.text-large {
 .interactive-card {
   background: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 1.125rem;
+  border-radius: 1.25rem;
   box-shadow: var(--shadow-card);
   transition:
     transform 220ms ease,
@@ -307,7 +323,7 @@ html.text-large {
 @media (hover: hover) and (pointer: fine) {
   .interactive-card:hover {
     transform: translateY(-4px);
-    border-color: #8bb6e3;
+    border-color: var(--color-border-hover);
     box-shadow: var(--shadow-raised);
   }
 }
@@ -326,7 +342,7 @@ html.text-large {
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       transform: translateY(-4px);
-      border-color: #8bb6e3;
+      border-color: var(--color-border-hover);
       box-shadow: var(--shadow-raised);
     }
   }
@@ -337,7 +353,85 @@ html.text-large {
 }
 
 .image-card-media {
-  transition: transform 220ms ease;
+  transition: transform 240ms ease;
+}
+
+@layer components {
+/* -------------------------------------------------------------------------
+ * Dashboard bento grid
+ * 1 column on phones, 6 on tablets/laptops (beside the sidebar), 12 from 1280px.
+ * Content-based heights; 16px gaps on mobile, 20–24px on larger screens.
+ * ---------------------------------------------------------------------- */
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+@media (min-width: 1280px) {
+  .bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+.bento > * {
+  min-width: 0;
+}
+
+/* Soft-blue icon container; deepens slightly inside an interactive card */
+.icon-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  background: var(--color-role-soft);
+  color: var(--color-role);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-role) 10%, transparent);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+.icon-tile svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.arrow-nudge {
+  transition: transform 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .icon-tile {
+    background: var(--color-accent);
+  }
+  .group:hover .arrow-nudge {
+    transform: translateX(3px);
+  }
+}
+
+/* Light-blue hover surface for clinical rows and list items */
+.row-hover {
+  transition: background-color 180ms ease;
+}
+.row-hover:hover {
+  background: color-mix(in oklab, var(--color-role-soft) 70%, transparent);
+}
+
+/* Segmented control used for chart filters */
+.segmented {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+}
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -421,6 +515,7 @@ html.text-large {
 }
 
 .reduce-motion .interactive-card:hover,
+.reduce-motion .group:hover .arrow-nudge,
 .reduce-motion .group:hover .image-card-media {
   transform: none !important;
 }
@@ -435,6 +530,7 @@ html.text-large {
     transition-duration: 0.01ms !important;
   }
   .interactive-card:hover,
+  .group:hover .arrow-nudge,
   .group:hover .image-card-media {
     transform: none !important;
   }

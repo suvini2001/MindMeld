@@ -8,8 +8,9 @@ export const cardVariants = cva("text-card-foreground", {
       default: "card-surface",
       interactive: "interactive-card group cursor-pointer",
       "primary-action": "card-primary-action",
+      feature: "card-feature",
       clinical: "card-clinical",
-      status: "rounded-[18px] border shadow-none",
+      status: "rounded-[20px] border shadow-none",
     },
     tone: {
       none: "",

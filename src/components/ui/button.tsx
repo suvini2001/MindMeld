@@ -4,16 +4,16 @@ import { LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex min-h-12 select-none items-center justify-center gap-2 text-center rounded-xl px-5 py-3 text-[0.95rem] font-semibold leading-tight transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:translate-y-[0.5px] disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-5 [&_svg]:shrink-0",
+  "inline-flex min-h-12 select-none items-center justify-center gap-2 text-center rounded-xl px-5 py-3 text-[0.95rem] font-semibold leading-tight transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-55 [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-role text-role-foreground shadow-[0_2px_6px_rgb(37_99_184_/_0.2)] hover:bg-role-strong hover:shadow-[var(--shadow-primary)]",
+          "bg-role text-role-foreground shadow-[0_2px_6px_rgb(37_99_184_/_0.2)] hover:bg-role-strong hover:shadow-[var(--shadow-primary)] active:bg-role-strong active:shadow-[0_1px_2px_rgb(23_54_93_/_0.2)]",
         secondary:
           "bg-role-soft text-role-soft-foreground border border-role/15 hover:bg-accent hover:border-role/30",
         outline:
-          "border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(23_54_93_/_0.04)] hover:border-[#8bb6e3] hover:bg-role-soft hover:text-role-soft-foreground",
+          "border border-border bg-card text-foreground shadow-[0_1px_2px_rgb(23_54_93_/_0.04)] hover:border-border-hover hover:bg-role-soft hover:text-role-soft-foreground",
         ghost: "text-foreground hover:bg-role-soft hover:text-role-soft-foreground",
         danger:
           "bg-danger text-destructive-foreground shadow-[0_2px_6px_rgb(185_28_28_/_0.18)] hover:bg-[#991b1b]",

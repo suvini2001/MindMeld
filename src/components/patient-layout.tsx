@@ -2,7 +2,7 @@ import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-route
 import { Dumbbell, Home, LineChart, LogOut, Mail, Settings, ShieldAlert } from "lucide-react";
 import { signOut } from "@/api";
 import { RequireRole, useAuth } from "@/components/auth";
-import { Avatar, Brand, PrototypeFooter } from "@/components/shared";
+import { Avatar, Brand, DemoLabel, PrototypeFooter } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +34,17 @@ function isActive(pathname: string, to: string, exact?: boolean) {
   if (exact) return normalized === to;
   if (to === "/patient/setup" && normalized.startsWith("/patient/results")) return false;
   return normalized.startsWith(to);
+}
+
+function routeContext(pathname: string) {
+  const normalized = pathname.replace(/\/$/, "") || "/";
+  if (normalized === "/patient") return "Home";
+  if (normalized.startsWith("/patient/setup")) return "Exercise setup";
+  if (normalized.startsWith("/patient/results")) return "Session summary";
+  if (normalized.startsWith("/patient/progress")) return "My progress";
+  if (normalized.startsWith("/patient/messages")) return "Messages";
+  if (normalized.startsWith("/patient/settings")) return "Settings";
+  return "Patient portal";
 }
 
 function PatientShell() {
@@ -115,6 +126,25 @@ function PatientShell() {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
+        {!focusMode ? (
+          <header className="no-print sticky top-0 z-30 hidden h-16 items-center justify-between gap-4 border-b border-border bg-card/90 px-10 backdrop-blur supports-[backdrop-filter]:bg-card/80 lg:flex">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
+              <Link
+                to="/patient"
+                className="font-medium text-muted-foreground transition-colors hover:text-role"
+              >
+                Patient portal
+              </Link>
+              <span className="text-border" aria-hidden="true">
+                /
+              </span>
+              <span className="font-semibold text-heading" aria-current="page">
+                {routeContext(pathname)}
+              </span>
+            </nav>
+            <DemoLabel label="Research prototype · simulated data" />
+          </header>
+        ) : null}
         <header
           className={cn(
             "no-print sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85",

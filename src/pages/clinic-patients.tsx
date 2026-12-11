@@ -284,7 +284,7 @@ export function ClinicPatientsPage() {
                             to="/clinic/patients/$patientId"
                             params={{ patientId: s.patient.id }}
                             aria-label={`View details for ${s.patient.name}`}
-                            className="group inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-sm font-semibold text-heading transition-colors hover:border-[#8bb6e3] hover:bg-role-soft hover:text-role"
+                            className="group inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-sm font-semibold text-heading transition-colors hover:border-border-hover hover:bg-role-soft hover:text-role"
                           >
                             View details
                             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />

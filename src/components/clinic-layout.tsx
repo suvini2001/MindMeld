@@ -119,14 +119,15 @@ function ClinicShell() {
           <div className="flex items-center gap-3">
             <Link
               to="/clinic/patients"
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface-soft px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:border-[#8bb6e3] hover:bg-role-soft hover:text-heading"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface-soft px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border-hover hover:bg-role-soft hover:text-heading"
             >
               <Search className="size-4" aria-hidden="true" />
               Find patient
             </Link>
             <Link
               to="/clinic"
-              className="relative inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-card px-3.5 text-sm font-medium text-heading transition-colors hover:border-[#8bb6e3] hover:bg-role-soft"
+              hash="pending-reviews"
+              className="relative inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-card px-3.5 text-sm font-medium text-heading transition-colors hover:border-border-hover hover:bg-role-soft"
               aria-label={
                 pendingCount
                   ? `${pendingCount} pending coaching reviews`
@@ -144,17 +145,6 @@ function ClinicShell() {
                 {pendingCount}
               </span>
             </Link>
-            <div className="h-6 w-px bg-border" aria-hidden="true" />
-            <div className="flex items-center gap-2.5">
-              <Avatar
-                name={auth.name}
-                className="size-9 bg-navy text-xs text-white dark:text-background"
-              />
-              <div className="leading-tight">
-                <p className="text-sm font-semibold text-heading">{auth.name}</p>
-                <p className="text-xs text-muted-foreground">{auth.userId}</p>
-              </div>
-            </div>
           </div>
         </header>
 
@@ -219,7 +209,7 @@ function ClinicNav({ pathname, pendingCount }: { pathname: string; pendingCount:
             to={item.to}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[0.95rem] font-medium transition-colors duration-200",
+              "relative flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-[0.95rem] font-medium transition-colors duration-200",
               active
                 ? "bg-role-soft font-semibold text-role"
                 : "text-muted-foreground hover:bg-role-soft/60 hover:text-heading",
@@ -231,10 +221,7 @@ function ClinicNav({ pathname, pendingCount }: { pathname: string; pendingCount:
                 aria-hidden="true"
               />
             ) : null}
-            <Icon
-              className={cn("size-[1.15rem] shrink-0", active && "text-role")}
-              aria-hidden="true"
-            />
+            <Icon className={cn("size-5 shrink-0", active && "text-role")} aria-hidden="true" />
             <span className="flex-1">{item.label}</span>
             {item.to === "/clinic" && pendingCount > 0 ? (
               <span className="tabular rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning">

@@ -36,7 +36,7 @@ function chartData(sessions: Session[]) {
 /** Plain-language summary so the chart content is available without seeing it. */
 export function rangeSummary(
   sessions: Session[],
-  targetRom: number,
+  targetRom: number | null | undefined,
   audience: "patient" | "clinic" = "patient",
 ) {
   const data = chartData(sessions);
@@ -44,7 +44,11 @@ export function rangeSummary(
   const first = data[0]!;
   const last = data.at(-1)!;
   const sessionsWord = data.length === 1 ? "session" : "sessions";
-  const base = `${data.length} recorded ${sessionsWord}. Measured range was ${first.rom}° on ${first.date} and ${last.rom}° on ${last.date}. Prescribed target: ${targetRom}°.`;
+  const targetText = targetRom ? ` Prescribed target: ${targetRom}°.` : "";
+  const base =
+    data.length === 1
+      ? `1 recorded session. Measured range was ${last.rom}° on ${last.date}.${targetText}`
+      : `${data.length} recorded ${sessionsWord}. Measured range was ${first.rom}° on ${first.date} and ${last.rom}° on ${last.date}.${targetText}`;
   if (data.length < 3)
     return `${base} ${audience === "patient" ? "Complete a few more sessions to see a trend." : "Insufficient history to describe a trend."}`;
   return base;
