@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="t d">
+  <title id="t">Physiotherapist guiding a patient through a gentle arm movement</title>
+  <desc id="d">Original illustration: in a bright treatment room, a physiotherapist supports the elbow and wrist of a seated older adult who is slowly raising one arm to the side.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF5FD"/><stop offset="1" stop-color="#E3EEFA"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBFA"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6E8FA"/><stop offset="1" stop-color="#C9DEF5"/></linearGradient>
+  </defs>
+  <rect width="640" height="520" fill="url(#wall)"/>
+  <!-- window with daylight -->
+  <rect x="58" y="54" width="196" height="232" rx="18" fill="#FFFFFF"/>
+  <rect x="70" y="66" width="172" height="208" rx="12" fill="url(#sky)"/>
+  <path d="M156 66v208M70 170h172" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M70 274 L242 120 L242 274 Z" fill="#FFFFFF" opacity="0.35"/>
+  <!-- light shaft -->
+  <path d="M70 274 L242 274 L360 470 L120 470 Z" fill="#FFFFFF" opacity="0.28"/>
+  <!-- floor -->
+  <path d="M0 400 H640 V520 H0 Z" fill="url(#floor)"/>
+  <path d="M0 400 H640" stroke="#C3D8F0" stroke-width="3"/>
+  <!-- plant -->
+  <g transform="translate(-500 0)">
+  <rect x="540" y="330" width="56" height="70" rx="10" fill="#FFFFFF" stroke="#C3D8F0" stroke-width="3"/>
+  <path d="M568 332 C560 290 528 278 520 250 C548 258 566 282 568 316 C570 272 588 246 612 236 C606 268 586 292 570 332" fill="#8FB9A8"/>
+  <path d="M568 334 C566 300 548 300 540 286" stroke="#6E9E8B" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- wall shelf with rolled mat & weights -->
+  <g transform="translate(-86 -62)">
+  <rect x="408" y="150" width="150" height="8" rx="4" fill="#C3D8F0"/>
+  <rect x="420" y="118" width="48" height="32" rx="16" fill="#9CC3F0"/>
+  <circle cx="444" cy="134" r="8" fill="#D6E8FA"/>
+  <rect x="486" y="132" width="44" height="12" rx="6" fill="#17365D" opacity="0.8"/>
+  <rect x="482" y="128" width="10" height="20" rx="3" fill="#17365D"/>
+  <rect x="524" y="128" width="10" height="20" rx="3" fill="#17365D"/>
+  </g>
+
+  <!-- treatment bench / chair -->
+  <rect x="150" y="330" width="210" height="26" rx="13" fill="#FFFFFF" stroke="#C3D8F0" stroke-width="3"/>
+  <rect x="168" y="356" width="14" height="72" rx="6" fill="#9DB4CE"/>
+  <rect x="330" y="356" width="14" height="72" rx="6" fill="#9DB4CE"/>
+  <ellipse cx="256" cy="436" rx="140" ry="10" fill="#17365D" opacity="0.07"/>
+
+  <!-- PATIENT (seated, older adult) -->
+  <!-- legs -->
+  <path d="M206 336 C206 316 222 306 244 306 L290 306 C306 306 314 318 314 332 L314 340 L206 340 Z" fill="#5B6B82"/>
+  <path d="M286 330 L300 418" stroke="#5B6B82" stroke-width="30" stroke-linecap="round"/>
+  <path d="M246 330 L254 418" stroke="#4B5A70" stroke-width="30" stroke-linecap="round"/>
+  <ellipse cx="262" cy="426" rx="24" ry="9" fill="#17365D"/>
+  <ellipse cx="308" cy="426" rx="24" ry="9" fill="#17365D"/>
+  <!-- torso (soft blue cardigan) -->
+  <path d="M214 324 C206 270 214 226 238 206 C252 196 280 196 292 206 C312 224 318 270 308 324 Z" fill="#7FB0E8"/>
+  <path d="M262 206 L262 322" stroke="#6A9FDC" stroke-width="3"/>
+  <!-- resting arm (near side, on lap) -->
+  <path d="M232 222 C220 252 222 286 246 300 L282 304" fill="none" stroke="#6A9FDC" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="288" cy="304" r="11" fill="#B07A57"/>
+  <!-- neck & head -->
+  <rect x="252" y="176" width="22" height="30" rx="10" fill="#A26E4D"/>
+  <ellipse cx="262" cy="160" rx="30" ry="33" fill="#B07A57"/>
+  <!-- grey hair in a bun -->
+  <path d="M232 156 C230 128 248 118 266 120 C286 122 296 138 292 156 C286 140 270 134 252 138 C242 140 236 148 232 156 Z" fill="#D9DEE6"/>
+  <circle cx="242" cy="128" r="13" fill="#D9DEE6"/>
+  <path d="M286 162 C290 166 290 172 286 174" stroke="#8C5A3C" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- raised arm (shoulder abduction, far side) -->
+  <path d="M290 214 L360 186" stroke="#7FB0E8" stroke-width="24" stroke-linecap="round"/>
+  <path d="M360 186 L420 168" stroke="#B07A57" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="428" cy="166" r="12" fill="#B07A57"/>
+  <!-- movement arc -->
+  <path d="M362.5 339.6 A145 145 0 0 0 434.4 201.4" fill="none" stroke="#2563B8" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <path d="M425 213 L434.4 201 L443.5 212" fill="none" stroke="#2563B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(48 0)">
+  <!-- PHYSIOTHERAPIST (standing behind-right) -->
+  <!-- legs -->
+  <path d="M440 300 L432 418" stroke="#17365D" stroke-width="30" stroke-linecap="round"/>
+  <path d="M478 300 L486 418" stroke="#1D4F99" stroke-width="30" stroke-linecap="round"/>
+  <ellipse cx="428" cy="426" rx="26" ry="9" fill="#0F2440"/>
+  <ellipse cx="492" cy="426" rx="26" ry="9" fill="#0F2440"/>
+  <ellipse cx="460" cy="436" rx="70" ry="8" fill="#17365D" opacity="0.07"/>
+  <!-- torso (navy scrubs with white collar) -->
+  <path d="M420 316 C414 254 418 206 440 184 C452 174 476 174 488 184 C510 206 512 256 504 316 Z" fill="#2563B8"/>
+  <path d="M446 182 L464 206 L482 182" fill="#FFFFFF"/>
+  <rect x="482" y="226" width="16" height="20" rx="3" fill="#FFFFFF" opacity="0.9"/>
+  <!-- neck & head -->
+  <rect x="453" y="150" width="20" height="30" rx="9" fill="#7A4B30"/>
+  <ellipse cx="462" cy="134" rx="28" ry="31" fill="#8A5636"/>
+  <!-- short dark hair -->
+  <path d="M434 134 C430 104 452 94 468 96 C488 98 494 116 490 132 C482 116 466 112 452 116 C444 118 438 124 434 134 Z" fill="#1F2733"/>
+  <path d="M436 140 C432 144 432 150 436 152" stroke="#6E4128" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+  <!-- physiotherapist's hands support the patient's elbow and wrist -->
+  <path d="M488 202 C456 224 402 206 372 190" fill="none" stroke="#2563B8" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="366" cy="190" r="10.5" fill="#7A4B30"/>
+  <path d="M534 204 C530 170 486 156 442 158" fill="none" stroke="#2563B8" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="436" cy="159" r="10.5" fill="#7A4B30"/>
+</svg>
